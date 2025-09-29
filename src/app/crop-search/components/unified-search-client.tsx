@@ -8,7 +8,7 @@ import InfoCard, { type InfoItem } from './info-card';
 import Link from 'next/link';
 import { useDebounce } from '@/hooks/use-debounce';
 import { runIntelligentSearch } from '@/app/actions';
-import type { AgriBotIntelligentSearchOutput } from '@/ai/flows/agri-bot-intelligent-search';
+import type { AgriBotIntelligentSearchOutput } from '@/ai/flows/agri-bot-intelligent-search-schemas';
 
 export default function UnifiedSearchClient() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -54,7 +54,7 @@ export default function UnifiedSearchClient() {
   };
 
   const displayItems: InfoItem[] = useMemo(() => {
-    return aiResponse?.results ?? [];
+    return (aiResponse?.results as InfoItem[] ?? []);
   }, [aiResponse]);
   
   const showSuggestions = isFocused && searchTerm.length > 0 && aiResponse?.suggestions;
