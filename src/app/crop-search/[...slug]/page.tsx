@@ -15,6 +15,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Droplets, Thermometer, Wind, Calendar, Package, AlertTriangle, Shield, Info } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import DetailPageStyles from './detail-page-styles';
 
 
 type DetailItemProps = { 
@@ -150,20 +151,7 @@ export default async function ItemDetailPage({ params }: { params: { slug: strin
           )}
         </CardContent>
       </Card>
-      <style jsx global>{`
-        .prose h3 {
-            font-size: 1.1em;
-            margin-bottom: 0.5em;
-            font-weight: 600;
-        }
-        .prose ul {
-            list-style-type: disc;
-            padding-left: 1.5em;
-        }
-        .prose li {
-            margin-bottom: 0.25em;
-        }
-      `}</style>
+      <DetailPageStyles />
     </div>
   );
 }
