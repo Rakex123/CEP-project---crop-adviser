@@ -8,3 +8,11 @@ export type ImagePlaceholder = {
 };
 
 export const PlaceHolderImages: ImagePlaceholder[] = (data as any).placeholderImages;
+
+export function findImage(id: string): ImagePlaceholder | undefined {
+    return PlaceHolderImages.find(p => p.id === id);
+}
+
+export function findImages(ids: string[]): ImagePlaceholder[] {
+    return ids.map(id => findImage(id)).filter(p => p !== undefined) as ImagePlaceholder[];
+}

@@ -7,6 +7,7 @@ import { Search } from 'lucide-react';
 import { crops, type Crop } from '@/lib/crop-data';
 import { pesticides, type Pesticide } from '@/lib/pesticide-data';
 import InfoCard, { type InfoItem } from './info-card';
+import Link from 'next/link';
 
 // Combine all data sources into a single array of InfoItem
 const allInfoItems: InfoItem[] = [
@@ -79,11 +80,12 @@ export default function UnifiedSearchClient() {
       {filteredItems.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredItems.map((item, index) => (
-            <InfoCard
-              key={item.id} 
-              item={item}
-              style={{ animationDelay: `${index * 30}ms`, animation: 'fadeInUp 0.5s ease-out forwards', opacity: 0 }}
-            />
+            <Link key={item.id} href={`/crop-search/${item.type}/${item.id}`} passHref>
+                <InfoCard
+                item={item}
+                style={{ animationDelay: `${index * 30}ms`, animation: 'fadeInUp 0.5s ease-out forwards', opacity: 0 }}
+                />
+            </Link>
           ))}
         </div>
       ) : (

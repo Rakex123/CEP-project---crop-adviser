@@ -2,6 +2,9 @@
 
 import { agriBotCropQuery } from "@/ai/flows/agri-bot-crop-query";
 import { agriBotGeneralAdvice } from "@/ai/flows/agri-bot-general-advice";
+import { agriBotItemDetails, type AgriBotItemDetailsOutput } from "@/ai/flows/agri-bot-item-details";
+import { crops } from "@/lib/crop-data";
+import { pesticides } from "@/lib/pesticide-data";
 
 export async function askAgriBot(query: string): Promise<string> {
   const adviceKeywords = ["advice", "soil", "weather", "rainfall", "temperature", "recommend"];
@@ -46,4 +49,39 @@ export async function savePrediction(predictionData: { crop: string; inputs: any
   }
   */
  return Promise.resolve();
+}
+
+
+export async function getItemDetails(
+  type: 'crop' | 'pesticide',
+  id: string
+): Promise<AgriBotItemDetailsOutput | null> {
+  let item;
+  if (type === 'crop') {
+    item = crops.find(c => c.id === id);
+  } else {
+    item = pesticides.find(p => p.id === id);
+  }
+
+  if (!item) {
+    return null;
+  }
+
+  try {
+    const details = await agriBotItemDetails({
+      itemName: item.name,
+      itemType: type,
+      itemDescription: item.description,
+    });
+    return details;
+  } catch (error) {
+    console.error(`Error getting details for ${id}:`, error);
+    // Fallback to a simpler description if AI fails
+    return {
+      overview: item.description,
+      cultivation_details: "Detailed cultivation information is currently unavailable.",
+      pest_and_disease_management: "Pest and disease management information is currently unavailable.",
+      market_information: "Market information is currently unavailable.",
+    };
+  }
 }

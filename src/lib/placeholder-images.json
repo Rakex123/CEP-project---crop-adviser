@@ -13,10 +13,34 @@
       "imageHint": "rice paddy"
     },
     {
+      "id": "rice-paddy-2",
+      "description": "Close up of rice grains on a plant.",
+      "imageUrl": "https://images.unsplash.com/photo-1536300195521-ac53f2c595c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyaWNlJTIwZ3JhaW5zfGVufDB8fHx8MTc2MDExNjYyNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rice grains"
+    },
+    {
+      "id": "rice-paddy-3",
+      "description": "Terraced rice fields.",
+      "imageUrl": "https://images.unsplash.com/photo-1590539134914-43d578330b6b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyaWNlJTIwdGVycmFjZXxlbnwwfHx8fDE3NjAxMTY2NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rice terraces"
+    },
+    {
       "id": "wheat-field",
       "description": "A golden wheat field ready for harvest.",
       "imageUrl": "https://images.unsplash.com/photo-1646684662890-a5076aef9010?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3aGVhdCUyMGZpZWxkfGVufDB8fHx8MTc1OTAzMzE2OHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wheat field"
+    },
+    {
+      "id": "wheat-field-2",
+      "description": "Close up of wheat grains.",
+      "imageUrl": "https://images.unsplash.com/photo-1507914464521-a3992b8941a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3aGVhdCUyMGVhcg&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wheat ear"
+    },
+    {
+      "id": "wheat-field-3",
+      "description": "Combine harvester in a wheat field.",
+      "imageUrl": "https://images.unsplash.com/photo-1560706240-91c2c423f038?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3aGVhdCUyMGhhcnZlc3R8ZW58MHx8fHwxNzYwMTE2NzU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wheat harvest"
     },
     {
       "id": "maize-plantation",
@@ -25,10 +49,34 @@
       "imageHint": "maize plantation"
     },
     {
+      "id": "maize-plantation-2",
+      "description": "A close-up of a corn cob.",
+      "imageUrl": "https://images.unsplash.com/photo-1551754430-813a7b4553f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3JuJTIwY29ifGVufDB8fHx8MTc2MDExNjgxNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corn cob"
+    },
+    {
+      "id": "maize-plantation-3",
+      "description": "A field of young maize seedlings.",
+      "imageUrl": "https://images.unsplash.com/photo-1629851443494-b1e5b1285223?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWl6ZSUyMHNlZWRsaW5nc3xlbnwwfHx8fDE3NjAxMTY4NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "maize seedlings"
+    },
+    {
       "id": "cotton-plant",
       "description": "A cotton plant with mature bolls.",
       "imageUrl": "https://images.unsplash.com/photo-1601276860190-2eec3c916069?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjb3R0b24lMjBwbGFudHxlbnwwfHx8fDE3NTkxMDk1OTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "cotton plant"
+    },
+    {
+      "id": "cotton-plant-2",
+      "description": "A field of cotton plants.",
+      "imageUrl": "https://images.unsplash.com/photo-1519996024831-55a730f89a91?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3R0b24lMjBmaWVsZHxlbnwwfHx8fDE3NjAxMTY4ODF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cotton field"
+    },
+    {
+      "id": "cotton-plant-3",
+      "description": "A harvested cotton boll.",
+      "imageUrl": "https://images.unsplash.com/photo-1620926578013-6523c533e46b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3R0b24lMjBib2xsfGVufDB8fHx8MTc2MDExNjg5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cotton boll"
     },
     {
       "id": "jute-stalks",
