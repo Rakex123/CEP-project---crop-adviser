@@ -2,7 +2,8 @@
 
 import { agriBotCropQuery } from "@/ai/flows/agri-bot-crop-query";
 import { agriBotGeneralAdvice } from "@/ai/flows/agri-bot-general-advice";
-import { agriBotItemDetails, type AgriBotItemDetailsOutput } from "@/ai/flows/agri-bot-item-details";
+import { agriBotItemDetails } from "@/ai/flows/agri-bot-item-details";
+import type { AgriBotItemDetailsOutput } from "@/ai/flows/agri-bot-item-details";
 import { crops } from "@/lib/crop-data";
 import { pesticides } from "@/lib/pesticide-data";
 
