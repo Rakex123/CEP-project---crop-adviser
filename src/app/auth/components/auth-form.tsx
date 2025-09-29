@@ -25,6 +25,8 @@ export default function AuthForm({ type }: { type: AuthFormType }) {
     e.preventDefault();
     setIsLoading(true);
 
+    const isLogin = type === 'login';
+
     if (type === 'signup') {
       if (!name || !email || !password || !confirmPassword) {
         toast({
@@ -58,13 +60,14 @@ export default function AuthForm({ type }: { type: AuthFormType }) {
     
     // Simulate API call
     setTimeout(() => {
-      toast({
-        title: "Prototype Submission",
-        description: "This is a UI prototype. No actual authentication is performed.",
+       toast({
+        title: isLogin ? "Welcome Back!" : "Account Created!",
+        description: isLogin ? "You have been successfully logged in." : "Your account has been successfully created.",
       });
       setIsLoading(false);
-      // On successful "fake" login/signup, redirect to dashboard
-      // router.push('/dashboard');
+      // On successful "fake" login/signup, redirect to home page
+      const url = isLogin ? '/?status=welcome_back' : '/?status=welcome';
+      router.push(url);
     }, 1000);
   };
 
