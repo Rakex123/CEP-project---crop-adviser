@@ -2,14 +2,23 @@
 
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
-import { Droplets, Thermometer, Wind, Calendar, Info, Shield, CheckCircle, Package, AlertTriangle, Leaf } from 'lucide-react';
-import type { Crop } from '@/lib/crop-data';
-import type { Pesticide } from '@/lib/pesticide-data';
+import { Leaf, TestTube2, MapPin } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
-
-export type InfoItem = (Crop & { type: 'crop' }) | (Pesticide & { type: 'pesticide' });
+// This is now based on the AI-generated search results
+export type InfoItem = {
+  id: string;
+  name: string;
+  type: 'crop' | 'variety' | 'location_summary' | 'pesticide';
+  short_description: string;
+  imageUrl: string;
+  imageHint: string;
+  details: {
+    soil: string;
+    climate: string;
+    rainfall: string;
+  };
+};
 
 type InfoCardProps = {
   item: InfoItem;
@@ -28,51 +37,47 @@ function DetailItem({ icon: Icon, label, value }: { icon: React.ElementType, lab
   );
 }
 
-const CropDetails = ({ item }: { item: Crop }) => (
-  <>
-    <DetailItem icon={Thermometer} label="Temp" value={`${item.temperature.min}°C - ${item.temperature.max}°C`} />
-    <DetailItem icon={Droplets} label="Rainfall" value={`${item.rainfall.min} - ${item.rainfall.max} mm`} />
-    <DetailItem icon={Wind} label="Soil" value={item.soil} />
-    <DetailItem icon={Calendar} label="Duration" value={item.duration} />
-  </>
-);
-
-const PesticideDetails = ({ item }: { item: Pesticide }) => (
-  <>
-    <DetailItem icon={Shield} label="Target" value={item.target} />
-    <DetailItem icon={Package} label="Dosage" value={item.dosage} />
-    <DetailItem icon={AlertTriangle} label="Safety" value={item.safety} />
-  </>
-);
+function getIconForType(type: string) {
+    switch (type) {
+        case 'crop':
+            return <Leaf className="mr-2" />;
+        case 'variety':
+            return <Leaf className="mr-2" />;
+        case 'pesticide':
+            return <TestTube2 className="mr-2" />;
+        case 'location_summary':
+            return <MapPin className="mr-2" />;
+        default:
+            return <Leaf className="mr-2" />;
+    }
+}
 
 
 export default function InfoCard({ item, style }: InfoCardProps) {
-  const placeholder: ImagePlaceholder | undefined = PlaceHolderImages.find(p => p.id === item.image);
-
   return (
-    <Card className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1.5 flex flex-col info-card-animate" style={style}>
-      {placeholder && (
+    <Card className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1 flex flex-col info-card-animate" style={style}>
         <div className="relative w-full h-48">
           <Image
-            src={placeholder.imageUrl}
+            src={item.imageUrl}
             alt={item.name}
             fill
             className="object-cover"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            data-ai-hint={placeholder.imageHint}
+            data-ai-hint={item.imageHint}
           />
-           <Badge variant={item.type === 'crop' ? 'default': 'secondary'} className="absolute top-2 right-2 capitalize">
-            {item.type}
+           <Badge variant={item.type === 'pesticide' ? 'secondary' : 'default'} className="absolute top-2 right-2 capitalize flex items-center">
+            {getIconForType(item.type)}
+            {item.type.replace('_', ' ')}
           </Badge>
         </div>
-      )}
       <CardHeader>
         <CardTitle className="font-headline">{item.name}</CardTitle>
-        <CardDescription className="line-clamp-2">{item.description}</CardDescription>
+        <CardDescription className="line-clamp-2 h-10">{item.short_description}</CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-3 flex-1">
-        {item.type === 'crop' && <CropDetails item={item} />}
-        {item.type === 'pesticide' && <PesticideDetails item={item} />}
+      <CardContent className="grid gap-3 flex-1 pt-0">
+        <DetailItem icon={Leaf} label="Soil" value={item.details.soil} />
+        <DetailItem icon={Leaf} label="Climate" value={item.details.climate} />
+        <DetailItem icon={Leaf} label="Rainfall" value={item.details.rainfall} />
       </CardContent>
     </Card>
   );
