@@ -9,11 +9,13 @@ import { Label } from '@/components/ui/label';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { useAuth } from '@/hooks/use-auth';
 
 type AuthFormType = 'login' | 'signup';
 
 export default function AuthForm({ type }: { type: AuthFormType }) {
   const router = useRouter();
+  const { logIn, signUp } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,54 +23,49 @@ export default function AuthForm({ type }: { type: AuthFormType }) {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
     const isLogin = type === 'login';
 
-    if (type === 'signup') {
+    if (isLogin) {
+      if (!email || !password) {
+        toast({ variant: "destructive", title: "Validation Error", description: "Email and password are required." });
+        setIsLoading(false);
+        return;
+      }
+      
+      try {
+        await logIn({ email, password });
+        toast({ title: "Welcome Back!", description: "You have been successfully logged in." });
+        router.push('/?status=welcome_back');
+      } catch (error) {
+        toast({ variant: "destructive", title: "Login Failed", description: "This is a prototype. Login failed." });
+        setIsLoading(false);
+      }
+
+    } else { // Signup
       if (!name || !email || !password || !confirmPassword) {
-        toast({
-          variant: "destructive",
-          title: "Validation Error",
-          description: "All fields are required.",
-        });
+        toast({ variant: "destructive", title: "Validation Error", description: "All fields are required." });
         setIsLoading(false);
         return;
       }
       if (password !== confirmPassword) {
-        toast({
-          variant: "destructive",
-          title: "Validation Error",
-          description: "Passwords do not match.",
-        });
+        toast({ variant: "destructive", title: "Validation Error", description: "Passwords do not match." });
         setIsLoading(false);
         return;
       }
-    } else {
-        if (!email || !password) {
-            toast({
-                variant: "destructive",
-                title: "Validation Error",
-                description: "Email and password are required.",
-            });
-            setIsLoading(false);
-            return;
-        }
+       try {
+        await signUp({ name, email, password });
+        toast({ title: "Account Created!", description: "Your account has been successfully created." });
+        router.push('/?status=welcome');
+      } catch (error) {
+        toast({ variant: "destructive", title: "Signup Failed", description: "This is a prototype. Signup failed." });
+        setIsLoading(false);
+      }
     }
-    
-    // Simulate API call
-    setTimeout(() => {
-       toast({
-        title: isLogin ? "Welcome Back!" : "Account Created!",
-        description: isLogin ? "You have been successfully logged in." : "Your account has been successfully created.",
-      });
-      setIsLoading(false);
-      // On successful "fake" login/signup, redirect to home page
-      const url = isLogin ? '/?status=welcome_back' : '/?status=welcome';
-      router.push(url);
-    }, 1000);
+    // No need to setIsLoading(false) here because of router.push
   };
 
   const isLogin = type === 'login';

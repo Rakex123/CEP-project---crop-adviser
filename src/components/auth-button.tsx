@@ -13,18 +13,21 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { User as UserIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useAuth } from '@/hooks/use-auth';
+import { useToast } from '@/hooks/use-toast';
 
 
 export default function AuthButton() {
-  // This is now a mock. In a real app, you'd use a real auth hook.
-  const [user, setUser] = useState<{email: string} | null>(null);
-  const [loading, setLoading] = useState(false);
+  const { user, loading, logOut: signOut } = useAuth();
+  const { toast } = useToast();
 
-  const logOut = () => setUser(null);
-  
-  // A mock login for prototype purposes
-  const mockLogin = () => setUser({email: 'user@example.com'});
+  const handleSignOut = () => {
+    signOut();
+    toast({
+      title: "Signed Out",
+      description: "You have been successfully signed out.",
+    });
+  }
 
   if (loading) {
     return <Skeleton className="h-10 w-24" />;
@@ -36,9 +39,10 @@ export default function AuthButton() {
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="relative h-8 w-8 rounded-full">
             <Avatar className="h-8 w-8">
-              <AvatarImage src={''} alt={'User'} />
+              {/* In a real app, you might have user.photoURL */}
+              <AvatarImage src={''} alt={user.name || 'User'} /> 
               <AvatarFallback>
-                <UserIcon/>
+                {user.name ? user.name.charAt(0).toUpperCase() : <UserIcon/>}
               </AvatarFallback>
             </Avatar>
           </Button>
@@ -47,7 +51,7 @@ export default function AuthButton() {
           <DropdownMenuLabel className="font-normal">
             <div className="flex flex-col space-y-1">
               <p className="text-sm font-medium leading-none">
-                {'User'}
+                {user.name || 'User'}
               </p>
               <p className="text-xs leading-none text-muted-foreground">
                 {user.email}
@@ -55,8 +59,8 @@ export default function AuthButton() {
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={logOut}>
-            Log out
+          <DropdownMenuItem onClick={handleSignOut}>
+            Sign out
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

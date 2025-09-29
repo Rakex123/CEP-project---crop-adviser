@@ -1,55 +1,70 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import {
-  onAuthStateChanged,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  type User,
-  type Auth,
-} from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
 
 type AuthContextType = {
-  user: User | null;
+  user: { email: string; name?: string } | null;
   loading: boolean;
-  logIn: (p: any) => Promise<any>;
-  signUp: (p: any) => Promise<any>;
-  logOut: () => Promise<any>;
+  logIn: (p: any) => Promise<void>;
+  signUp: (p: any) => Promise<void>;
+  logOut: () => void;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// Helper function to get a cookie
+const getCookie = (name: string): string | null => {
+  if (typeof document === 'undefined') return null;
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop()?.split(';').shift() || null;
+  return null;
+}
+
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<{ email: string; name?: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
-      if (user) {
-        document.cookie = 'auth=true; path=/; max-age=86400'; // 1 day
-      } else {
-        document.cookie = 'auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    // Check for auth cookie on initial load
+    const authCookie = getCookie('auth');
+    if (authCookie) {
+      try {
+        const userData = JSON.parse(decodeURIComponent(authCookie));
+        setUser(userData);
+      } catch (e) {
+        setUser(null);
       }
-    });
-    return () => unsubscribe();
+    }
+    setLoading(false);
   }, []);
 
-  const signUp = (credentials: any) => {
-    return createUserWithEmailAndPassword(auth as Auth, credentials.email, credentials.password);
+  const setAuthCookie = (userData: object) => {
+    const cookieValue = encodeURIComponent(JSON.stringify(userData));
+    document.cookie = `auth=${cookieValue}; path=/; max-age=86400`; // 1 day
+  }
+
+  const removeAuthCookie = () => {
+     document.cookie = 'auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  }
+
+  const signUp = async (credentials: any) => {
+    const newUser = { email: credentials.email, name: credentials.name };
+    setUser(newUser);
+    setAuthCookie(newUser);
   };
 
-  const logIn = (credentials: any) => {
-    return signInWithEmailAndPassword(auth as Auth, credentials.email, credentials.password);
+  const logIn = async (credentials: any) => {
+     const loggedInUser = { email: credentials.email };
+     setUser(loggedInUser);
+     setAuthCookie(loggedInUser);
   };
 
-  const logOut = async () => {
-    await signOut(auth as Auth);
+  const logOut = () => {
+    setUser(null);
+    removeAuthCookie();
     router.push('/');
   };
 
