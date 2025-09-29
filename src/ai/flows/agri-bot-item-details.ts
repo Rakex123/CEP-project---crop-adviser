@@ -11,14 +11,14 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const AgriBotItemDetailsInputSchema = z.object({
+const AgriBotItemDetailsInputSchema = z.object({
   itemName: z.string().describe('The name of the crop or pesticide.'),
   itemType: z.enum(['crop', 'pesticide']).describe('The type of the item.'),
   itemDescription: z.string().describe('A brief description of the item.'),
 });
 export type AgriBotItemDetailsInput = z.infer<typeof AgriBotItemDetailsInputSchema>;
 
-export const AgriBotItemDetailsOutputSchema = z.object({
+const AgriBotItemDetailsOutputSchema = z.object({
     overview: z.string().describe("A detailed and engaging overview of the item, expanding on the user's initial description. Write this in a narrative, encyclopedic style."),
     cultivation_details: z.string().describe("For crops, provide comprehensive cultivation practices including soil preparation, planting, irrigation, and harvesting. For pesticides, describe the best practices for application, timing, and integration into a pest management plan."),
     pest_and_disease_management: z.string().describe("For crops, detail common pests and diseases that affect it and recommended management strategies (both chemical and organic). For pesticides, list specific pests/diseases it targets and its mode of action."),
