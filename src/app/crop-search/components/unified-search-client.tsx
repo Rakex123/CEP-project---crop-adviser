@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { Input } from "@/components/ui/input";
+import { Button } from '@/components/ui/button';
 import { Search } from 'lucide-react';
 import { crops, type Crop } from '@/lib/crop-data';
 import { pesticides, type Pesticide } from '@/lib/pesticide-data';
@@ -15,13 +16,20 @@ const allInfoItems: InfoItem[] = [
 
 export default function UnifiedSearchClient() {
   const [searchTerm, setSearchTerm] = useState('');
+  const [filter, setFilter] = useState<'all' | 'crop' | 'pesticide'>('all');
 
   const filteredItems = useMemo(() => {
-    if (!searchTerm.trim()) return allInfoItems;
+    let items = allInfoItems;
+
+    if (filter !== 'all') {
+      items = items.filter(item => item.type === filter);
+    }
+    
+    if (!searchTerm.trim()) return items;
     
     const lowercasedTerm = searchTerm.toLowerCase();
     
-    return allInfoItems.filter(item => {
+    return items.filter(item => {
       // Check name and description for all items
       if (item.name.toLowerCase().includes(lowercasedTerm) || item.description.toLowerCase().includes(lowercasedTerm)) {
         return true;
@@ -41,11 +49,11 @@ export default function UnifiedSearchClient() {
 
       return false;
     });
-  }, [searchTerm]);
+  }, [searchTerm, filter]);
 
   return (
     <div>
-      <div className="relative mb-12 max-w-3xl mx-auto">
+      <div className="relative mb-8 max-w-3xl mx-auto">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-6 w-6 text-muted-foreground" />
         <Input
           type="text"
@@ -55,6 +63,19 @@ export default function UnifiedSearchClient() {
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>
+
+       <div className="flex justify-center gap-2 mb-12">
+        <Button variant={filter === 'all' ? 'default' : 'outline'} onClick={() => setFilter('all')} className="rounded-full">
+          All
+        </Button>
+        <Button variant={filter === 'crop' ? 'default' : 'outline'} onClick={() => setFilter('crop')} className="rounded-full">
+          Crops
+        </Button>
+        <Button variant={filter === 'pesticide' ? 'default' : 'outline'} onClick={() => setFilter('pesticide')} className="rounded-full">
+          Pesticides
+        </Button>
+      </div>
+
       {filteredItems.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredItems.map((item, index) => (
