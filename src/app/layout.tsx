@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/header';
+import Footer from '@/components/footer';
 import AgriBot from '@/components/agribot';
 import { AuthProvider } from '@/hooks/use-auth';
 import './globals.css';
@@ -29,7 +30,8 @@ export default function RootLayout({
         <AuthProvider>
           <div className="flex min-h-screen flex-col">
             <Header />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 flex flex-col">{children}</main>
+            <Footer />
           </div>
           <AgriBot />
           <Toaster />
