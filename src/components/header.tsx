@@ -12,6 +12,9 @@ export default function Header() {
           <Link href="/" className="transition-colors hover:text-primary">
             Home
           </Link>
+          <Link href="/#about-us" className="transition-colors hover:text-primary">
+            About
+          </Link>
           <Link href="/crop-search" className="transition-colors hover:text-primary">
             Crop Search
           </Link>
