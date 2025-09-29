@@ -59,6 +59,54 @@
       "description": "A generic bottle of chemical pesticide.",
       "imageUrl": "https://images.unsplash.com/photo-1585250815365-a90a469677c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXN0aWNpZGUlMjBib3R0bGV8ZW58MHx8fHwxNzU5MDQ3MzA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "pesticide bottle"
+    },
+    {
+      "id": "millet-crop",
+      "description": "A field of millet crop ready for harvest.",
+      "imageUrl": "https://images.unsplash.com/photo-1517865181769-7988c5a20101?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtaWxsZXQlMjBjcm9wfGVufDB8fHx8MTc1OTQzNDM0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "millet crop"
+    },
+    {
+      "id": "lentil-plant",
+      "description": "A close-up of a green lentil plant with pods.",
+      "imageUrl": "https://images.unsplash.com/photo-1620912282552-331505315e98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsZW50aWwlMjBwbGFudHxlbnwwfHx8fDE3NTk0MzQ0MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lentil plant"
+    },
+    {
+      "id": "groundnut-plant",
+      "description": "A groundnut (peanut) plant showing leaves and roots.",
+      "imageUrl": "https://images.unsplash.com/photo-1629851443494-b1e5b1285223?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncm91bmRudXQlMjBwbGFudHxlbnwwfHx8fDE3NTk0MzQ0NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "groundnut plant"
+    },
+    {
+      "id": "mustard-field",
+      "description": "A vibrant yellow mustard field in full bloom.",
+      "imageUrl": "https://images.unsplash.com/photo-1550993444-6a9781615152?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXN0YXJkJTIwZmllbGR8ZW58MHx8fHwxNzU5NDM0NTEwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mustard field"
+    },
+    {
+      "id": "tea-plantation",
+      "description": "Lush green terraces of a tea plantation.",
+      "imageUrl": "https://images.unsplash.com/photo-1559302504-493235a96993?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0ZWElMjBwbGFudGF0aW9ufGVufDB8fHx8MTc1OTQzNDU0NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tea plantation"
+    },
+    {
+      "id": "herbicide-bottle",
+      "description": "A bottle of herbicide for weed control.",
+      "imageUrl": "https://images.unsplash.com/photo-1624453303649-7bab167386d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoZXJiaWNpZGUlMjBib3R0bGV8ZW58MHx8fHwxNzU5NDM0NTg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "herbicide bottle"
+    },
+    {
+      "id": "fungicide-powder",
+      "description": "A bag of fungicide powder for disease control.",
+      "imageUrl": "https://images.unsplash.com/photo-1627896434453-66a50ac63e80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmdW5naWNpZGUlMjBwb3dkZXJ8ZW58MHx8fHwxNzU5NDM0NjE2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fungicide powder"
+    },
+    {
+      "id": "bt-pesticide",
+      "description": "A container of Bacillus Thuringiensis (Bt) microbial pesticide.",
+      "imageUrl": "https://images.unsplash.com/photo-1574682529124-383c518e3a47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiaW9sb2dpY2FsJTIwcGVzdGljaWRlfGVufDB8fHx8MTc1OTQzNDY2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "biological pesticide"
     }
   ]
 }
