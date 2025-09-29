@@ -43,11 +43,11 @@ export default function CropCard({ crop, style }: CropCardProps) {
         <CardTitle className="font-headline">{crop.name}</CardTitle>
       </CardHeader>
       <CardContent className="grid gap-3">
+        <DetailItem icon={Info} label="About" value={crop.description} />
         <DetailItem icon={Thermometer} label="Temp" value={`${crop.temperature.min}°C - ${crop.temperature.max}°C`} />
         <DetailItem icon={Droplets} label="Rainfall" value={`${crop.rainfall.min} - ${crop.rainfall.max} mm`} />
         <DetailItem icon={Wind} label="Soil" value={crop.soil} />
         <DetailItem icon={Calendar} label="Duration" value={crop.duration} />
-        <DetailItem icon={Info} label="About" value={crop.description} />
       </CardContent>
     </Card>
   );
