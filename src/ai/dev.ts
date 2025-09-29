@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/agri-bot-general-advice.ts';
+import '@/ai/flows/agri-bot-crop-query.ts';
