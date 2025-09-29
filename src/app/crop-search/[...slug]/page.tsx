@@ -12,7 +12,9 @@ import {
 import { Badge } from '@/components/ui/badge';
 import ReactMarkdown from 'react-markdown';
 import DetailPageStyles from './detail-page-styles';
-import { Leaf, TestTube2, MapPin } from 'lucide-react';
+import { Leaf, TestTube2, MapPin, ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 
 function InfoSection({ title, content }: { title: string, content: string }) {
@@ -68,6 +70,14 @@ export default async function ItemDetailPage({ params, searchParams }: { params:
 
   return (
     <div className="container mx-auto px-4 py-12">
+      <div className="mb-4">
+        <Button asChild variant="outline">
+          <Link href="/crop-search">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to Search
+          </Link>
+        </Button>
+      </div>
       <Card className="overflow-hidden">
         <CardContent className="p-0">
           <div className="grid md:grid-cols-2">
