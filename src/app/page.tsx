@@ -1,9 +1,9 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { BrainCircuit, BookOpen, UserCheck, Target, Bot } from 'lucide-react';
+import { PlaceHolderImages, findImage, findImages } from '@/lib/placeholder-images';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { BrainCircuit, BookOpen, UserCheck, Target, Bot, CheckCircle2 } from 'lucide-react';
 import HeroCarousel from '@/components/hero-carousel';
 import { generateHomePageVideos } from '@/ai/flows/generate-videos';
 
@@ -33,17 +33,20 @@ const howItWorks = [
     {
         step: 1,
         title: "Enter Your Conditions",
-        description: "Input your farm's temperature, humidity, rainfall, and soil type in the prediction tool.",
+        description: "Input your farm's temperature, humidity, rainfall, and soil type in our intuitive prediction tool.",
+        imageId: 'prediction-form-image'
     },
     {
         step: 2,
         title: "Get AI Recommendations",
-        description: "Our AI analyzes your data to recommend the most suitable crop for your land.",
+        description: "Our advanced AI analyzes your data against a vast agricultural database to recommend the most suitable and profitable crop for your land.",
+        imageId: 'ai-recommendation-image'
     },
     {
         step: 3,
         title: "Explore & Learn",
-        description: "Use the knowledge hub to search for detailed information about any crop or farming practice.",
+        description: "Use our comprehensive knowledge hub to search for detailed information on cultivation practices, pest management, and market trends for any crop.",
+        imageId: 'explore-hub-image'
     }
 ]
 
@@ -53,6 +56,8 @@ export default async function Home({ searchParams }: HomePageProps) {
   
   // Generate videos - this is a server-side operation
   const videoData = await generateHomePageVideos();
+  
+  const howItWorksImages = findImages(howItWorks.map(s => s.imageId));
 
   return (
     <>
@@ -131,19 +136,36 @@ export default async function Home({ searchParams }: HomePageProps) {
         <div className="container mx-auto px-4">
             <div className="text-center mb-12">
                  <h2 className="font-headline text-4xl font-bold">Get Started in 3 Simple Steps</h2>
-                 <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">From data input to detailed insights, it's quick and easy.</p>
+                 <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">From data input to detailed insights, our process is designed for clarity and ease of use.</p>
             </div>
-            <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="absolute top-1/2 left-0 w-full h-0.5 bg-border hidden md:block"></div>
-                 {howItWorks.map((step, index) => (
-                    <div key={index} className="flex flex-col items-center text-center relative z-10">
-                        <div className="w-16 h-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-2xl font-bold mb-4 border-4 border-background">
-                            {step.step}
-                        </div>
-                        <h3 className="font-headline text-2xl mb-2">{step.title}</h3>
-                        <p className="text-muted-foreground">{step.description}</p>
+            <div className="space-y-16">
+                {howItWorks.map((step, index) => {
+                  const image = howItWorksImages.find(img => img.id === step.imageId);
+                  return (
+                    <div key={index} className={`grid md:grid-cols-2 gap-12 items-center ${index % 2 !== 0 ? 'md:grid-flow-col-dense' : ''}`}>
+                      <div className={`space-y-4 ${index % 2 !== 0 ? 'md:col-start-2' : ''}`}>
+                          <div className="flex items-center gap-4">
+                              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-2xl font-bold">
+                                  {step.step}
+                              </div>
+                              <h3 className="font-headline text-3xl">{step.title}</h3>
+                          </div>
+                          <p className="text-muted-foreground text-lg">{step.description}</p>
+                      </div>
+                      {image && (
+                          <div className="relative w-full h-80 rounded-lg overflow-hidden shadow-xl">
+                              <Image
+                                  src={image.imageUrl}
+                                  alt={step.title}
+                                  fill
+                                  className="object-cover"
+                                  data-ai-hint={image.imageHint}
+                              />
+                          </div>
+                      )}
                     </div>
-                ))}
+                  )
+                })}
             </div>
         </div>
       </section>

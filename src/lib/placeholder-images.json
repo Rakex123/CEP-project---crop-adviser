@@ -7,6 +7,24 @@
       "imageHint": "green field"
     },
     {
+      "id": "prediction-form-image",
+      "description": "A farmer using a tablet in a field, representing data input.",
+      "imageUrl": "https://images.unsplash.com/photo-1614093269896-a8cfa2cb05b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxmYXJtZXIlMjB0ZWNobm9sb2d5fGVufDB8fHx8MTc1OTA3ODU3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farmer technology"
+    },
+    {
+      "id": "ai-recommendation-image",
+      "description": "An infographic showing a plant and data points, representing AI analysis.",
+      "imageUrl": "https://images.unsplash.com/photo-1746991997856-bac750fd161c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxBSSUyMGFncmljdWx0dXJlfGVufDB8fHx8MTc1OTA3MjQ2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "AI agriculture"
+    },
+    {
+      "id": "explore-hub-image",
+      "description": "A person reading a book or browsing on a device with agricultural imagery.",
+      "imageUrl": "https://images.unsplash.com/photo-1619252284898-2f42ea696e1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsZWFybmluZyUyMGFncmljdWx0dXJlfGVufDB8fHx8MTc1OTEyMjEyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "learning agriculture"
+    },
+    {
       "id": "rice-paddy",
       "description": "A vibrant green rice paddy field.",
       "imageUrl": "https://images.unsplash.com/photo-1609412058473-c199497c3c5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyaWNlJTIwcGFkZHl8ZW58MHx8fHwxNzU5MTA5NTk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
