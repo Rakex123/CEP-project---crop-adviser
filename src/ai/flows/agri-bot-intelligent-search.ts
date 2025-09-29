@@ -35,10 +35,11 @@ User Query: "{{query}}"
     *   **Generic/Short Query (e.g., "rice", "w", "farming"):** The query is for suggestions only. DO NOT generate 'results'. The 'results' array must be empty or omitted.
     *   **Specific Query (e.g., "basmati rice", "types of wheat", "sugarcane in Uttar Pradesh"):** The query is specific. Generate a list of 'results' (crops, varieties, or a location summary) AND the 'suggestions'.
 
-3.  **Generate Results (for specific queries only):**
-    *   **Crop Varieties:** If the user asks for "types of [crop]", return a list of 2-3 popular varieties of that crop in India. The \`type\` field for each should be 'variety'.
-    *   **Location-Based:** If the user asks about a crop in a state/city, you can return a single result of \`type: 'location_summary'\`. The name should be "[Crop] in [Location]".
-    *   **Direct Crop:** If the user names a specific crop, return one result for that crop with \`type: 'crop'\`.
+3.  **Generate Abundant Results (for specific queries only):**
+    *   **Goal:** Return a generous list of 2-5 relevant items. More is better.
+    *   **Crop Varieties:** If the user asks for "types of [crop]", return a list of popular varieties of that crop in India. The \`type\` field for each should be 'variety'.
+    *   **Location-Based:** If the user asks about a crop in a state/city, you can return a single result of \`type: 'location_summary'\`. The name should be "[Crop] in [Location]". You can also include specific varieties suitable for that location.
+    *   **Direct Crop:** If the user names a specific crop, return one result for that crop with \`type: 'crop'\`, and also list 2-3 popular varieties of that crop.
     *   **Image Placeholders:** For \`imageUrl\`, use 'https://picsum.photos/seed/SEED/600/400' where SEED is a unique word related to the item (e.g., 'basmati'). For \`imageHint\`, provide a 1-2 word hint like "basmati rice".
 
 **Example Scenario:**
@@ -46,7 +47,7 @@ User Query: "{{query}}"
 *   User Query: "types of rice"
 *   Your Output:
     *   \`suggestions\`: ["Best rice for southern India", "Basmati vs Sona Masuri rice", "Organic rice farming techniques"]
-    *   \`results\`: [ { id: 'basmati-rice', name: 'Basmati Rice', type: 'variety', ... }, { id: 'sona-masuri', name: 'Sona Masuri', type: 'variety', ... } ]
+    *   \`results\`: [ { id: 'basmati-rice', name: 'Basmati Rice', type: 'variety', ... }, { id: 'sona-masuri', name: 'Sona Masuri', type: 'variety', ... }, { id: 'ponni-rice', name: 'Ponni Rice', type: 'variety', ... } ]
 
 Now, process the user's query according to these rules.`,
 });

@@ -33,9 +33,10 @@ Make the tone informative and accessible for farmers and agricultural students. 
 **Context:** {{{itemDescription}}}
 
 **Instructions:**
-- If the context mentions a **variety**, focus on what makes that variety unique compared to others.
+- **Overview is Key:** The 'overview' section is the most important. It must be a simple, clear, and engaging summary (2-3 paragraphs) that is easy for anyone to understand. It should cover the item's significance and key characteristics.
+- If the context mentions a **variety**, focus on what makes that variety unique compared to others in the overview.
 - If the context mentions a **location** (state/city), tailor all information specifically to that region in India (e.g., "Cultivation in Maharashtra", "Pests common in Punjab").
-- Be thorough and detailed in each section.
+- Be thorough but concise in the other sections. Use bullet points for easy readability.
 
 Generate the detailed content now.`,
 });
