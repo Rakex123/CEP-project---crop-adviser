@@ -47,6 +47,18 @@
       "description": "A soybean plant with pods.",
       "imageUrl": "https://images.unsplash.com/photo-1630095829654-b734f5cb2b25?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzb3liZWFuJTIwcGxhbnR8ZW58MHx8fHwxNzU5MTA5NTk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "soybean plant"
+    },
+    {
+      "id": "neem-oil-bottle",
+      "description": "A bottle of neem oil with neem leaves.",
+      "imageUrl": "https://images.unsplash.com/photo-1640958903174-936043ea7c17?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxuZWVtJTIwb2lsfGVufDB8fHx8MTc1OTA5NzAxNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "neem oil"
+    },
+    {
+      "id": "pesticide-bottle",
+      "description": "A generic bottle of chemical pesticide.",
+      "imageUrl": "https://images.unsplash.com/photo-1585250815365-a90a469677c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZXN0aWNpZGUlMjBib3R0bGV8ZW58MHx8fHwxNzU5MDQ3MzA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pesticide bottle"
     }
   ]
 }
