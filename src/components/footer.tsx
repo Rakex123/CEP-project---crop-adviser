@@ -23,6 +23,7 @@ export default function Footer() {
             <h3 className="font-headline text-lg font-semibold">Quick Links</h3>
             <ul className="space-y-2">
               <li><Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Home</Link></li>
+              <li><Link href="/#about-us" className="text-sm text-muted-foreground hover:text-primary transition-colors">About</Link></li>
               <li><Link href="/crop-search" className="text-sm text-muted-foreground hover:text-primary transition-colors">Crop Search</Link></li>
               <li><Link href="/crop-prediction" className="text-sm text-muted-foreground hover:text-primary transition-colors">Prediction</Link></li>
               <li><Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary transition-colors">Dashboard</Link></li>
