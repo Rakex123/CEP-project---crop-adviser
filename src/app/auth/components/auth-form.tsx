@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from 'react';
-import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -14,32 +13,59 @@ import { Loader2 } from 'lucide-react';
 type AuthFormType = 'login' | 'signup';
 
 export default function AuthForm({ type }: { type: AuthFormType }) {
-  const { logIn, signUp } = useAuth();
   const router = useRouter();
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    try {
-      if (type === 'login') {
-        await logIn({ email, password });
-      } else {
-        await signUp({ email, password });
+
+    if (type === 'signup') {
+      if (!name || !email || !password || !confirmPassword) {
+        toast({
+          variant: "destructive",
+          title: "Validation Error",
+          description: "All fields are required.",
+        });
+        setIsLoading(false);
+        return;
       }
-      router.push('/dashboard');
-    } catch (error: any) {
-      toast({
-        variant: "destructive",
-        title: "Authentication Failed",
-        description: error.message,
-      })
-    } finally {
-      setIsLoading(false);
+      if (password !== confirmPassword) {
+        toast({
+          variant: "destructive",
+          title: "Validation Error",
+          description: "Passwords do not match.",
+        });
+        setIsLoading(false);
+        return;
+      }
+    } else {
+        if (!email || !password) {
+            toast({
+                variant: "destructive",
+                title: "Validation Error",
+                description: "Email and password are required.",
+            });
+            setIsLoading(false);
+            return;
+        }
     }
+    
+    // Simulate API call
+    setTimeout(() => {
+      toast({
+        title: "Prototype Submission",
+        description: "This is a UI prototype. No actual authentication is performed.",
+      });
+      setIsLoading(false);
+      // On successful "fake" login/signup, redirect to dashboard
+      // router.push('/dashboard');
+    }, 1000);
   };
 
   const isLogin = type === 'login';
@@ -49,11 +75,25 @@ export default function AuthForm({ type }: { type: AuthFormType }) {
       <CardHeader>
         <CardTitle className="text-2xl font-headline">{isLogin ? 'Welcome Back!' : 'Create an Account'}</CardTitle>
         <CardDescription>
-          {isLogin ? 'Enter your credentials to access your account.' : 'Enter your email below to create your account.'}
+          {isLogin ? 'Enter your credentials to access your account.' : 'Enter your details below to create your account.'}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="grid gap-4">
+          {!isLogin && (
+            <div className="grid gap-2">
+              <Label htmlFor="name">Name</Label>
+              <Input
+                id="name"
+                type="text"
+                placeholder="John Doe"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                disabled={isLoading}
+              />
+            </div>
+          )}
           <div className="grid gap-2">
             <Label htmlFor="email">Email</Label>
             <Input
@@ -71,12 +111,27 @@ export default function AuthForm({ type }: { type: AuthFormType }) {
             <Input
               id="password"
               type="password"
+              placeholder="••••••••"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={isLoading}
             />
           </div>
+          {!isLogin && (
+             <div className="grid gap-2">
+              <Label htmlFor="confirm-password">Confirm Password</Label>
+              <Input
+                id="confirm-password"
+                type="password"
+                placeholder="••••••••"
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                disabled={isLoading}
+              />
+            </div>
+          )}
           <Button type="submit" className="w-full" disabled={isLoading}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {isLogin ? 'Login' : 'Sign Up'}

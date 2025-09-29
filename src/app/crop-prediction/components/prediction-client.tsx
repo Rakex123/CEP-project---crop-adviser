@@ -66,12 +66,12 @@ export default function PredictionClient() {
     if (bestCrop) {
       const newRecommendation = { crop: bestCrop, reason, inputs };
       setRecommendation(newRecommendation);
-      // Save to Firestore
+      // Save prediction (placeholder)
       savePrediction({ crop: bestCrop.name, inputs, reason }).catch(err => {
         toast({
           variant: "destructive",
           title: "Save Failed",
-          description: err.message,
+          description: "This is a prototype. Could not save prediction.",
         })
       });
     } else {

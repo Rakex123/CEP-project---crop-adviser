@@ -1,9 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useAuth } from "@/hooks/use-auth";
-import { collection, query, orderBy, getDocs, Timestamp } from "firebase/firestore";
-import { db } from "@/lib/firebase";
 import HistoryTable from "./history-table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,39 +15,24 @@ interface Prediction {
     createdAt: string;
 }
 
+const dummyPredictions: Prediction[] = [
+    { id: '1', crop: 'Rice', reason: 'High rainfall and loamy soil are perfect.', inputs: { temperature: 28, rainfall: 1800, humidity: 80, soilType: 'Loamy' }, createdAt: new Date().toLocaleDateString() },
+    { id: '2', crop: 'Wheat', reason: 'Moderate temperature and rainfall are ideal.', inputs: { temperature: 22, rainfall: 700, humidity: 60, soilType: 'Loamy' }, createdAt: new Date(Date.now() - 86400000 * 2).toLocaleDateString() },
+    { id: '3', crop: 'Maize (Corn)', reason: 'Warm weather and good soil match.', inputs: { temperature: 26, rainfall: 900, humidity: 75, soilType: 'Sandy Loam' }, createdAt: new Date(Date.now() - 86400000 * 5).toLocaleDateString() },
+];
+
+
 export default function DashboardClient() {
-    const { user } = useAuth();
     const [predictions, setPredictions] = useState<Prediction[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        async function fetchPredictions() {
-            if (!user) {
-                setLoading(false);
-                return;
-            };
-
-            try {
-                const q = query(collection(db, "users", user.uid, "predictions"), orderBy("createdAt", "desc"));
-                const querySnapshot = await getDocs(q);
-                const userPredictions = querySnapshot.docs.map(doc => {
-                    const data = doc.data();
-                    return {
-                        id: doc.id,
-                        ...data,
-                        createdAt: (data.createdAt as Timestamp).toDate().toLocaleDateString(),
-                    } as Prediction;
-                });
-                setPredictions(userPredictions);
-            } catch (error) {
-                console.error("Error fetching predictions: ", error);
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        fetchPredictions();
-    }, [user]);
+        // Simulate fetching data
+        setTimeout(() => {
+            setPredictions(dummyPredictions);
+            setLoading(false);
+        }, 1000);
+    }, []);
 
     if (loading) {
         return (

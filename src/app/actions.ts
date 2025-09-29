@@ -2,9 +2,6 @@
 
 import { agriBotCropQuery } from "@/ai/flows/agri-bot-crop-query";
 import { agriBotGeneralAdvice } from "@/ai/flows/agri-bot-general-advice";
-import { auth } from "@/lib/firebase";
-import { db } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 export async function askAgriBot(query: string): Promise<string> {
   const adviceKeywords = ["advice", "soil", "weather", "rainfall", "temperature", "recommend"];
@@ -29,6 +26,10 @@ export async function askAgriBot(query: string): Promise<string> {
 }
 
 export async function savePrediction(predictionData: { crop: string; inputs: any, reason: string }) {
+  // This is a placeholder. In a real app, you would save to a database.
+  console.log("Saving prediction (prototype):", predictionData);
+  // In a real implementation you might have:
+  /*
   const user = auth.currentUser;
   if (!user) {
     throw new Error("You must be logged in to save predictions.");
@@ -43,4 +44,6 @@ export async function savePrediction(predictionData: { crop: string; inputs: any
     console.error("Error saving prediction to Firestore: ", error);
     throw new Error("Failed to save prediction.");
   }
+  */
+ return Promise.resolve();
 }
