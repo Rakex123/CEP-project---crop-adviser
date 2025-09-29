@@ -4,27 +4,15 @@
  * @fileOverview Generates detailed information for a specific crop or pesticide.
  *
  * - agriBotItemDetails - A function that provides a detailed breakdown of an agricultural item.
- * - AgriBotItemDetailsInput - The input type for the agriBotItemDetails function.
- * - AgriBotItemDetailsOutput - The return type for the agriBotItemDetails function.
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-export const AgriBotItemDetailsInputSchema = z.object({
-  itemName: z.string().describe('The name of the crop, variety, pesticide, or location-specific topic.'),
-  itemType: z.enum(['crop', 'pesticide']).describe('The general category of the item.'),
-  itemDescription: z.string().describe('A brief description or context for the item. This can specify if it is a variety or a location-based query.'),
-});
-export type AgriBotItemDetailsInput = z.infer<typeof AgriBotItemDetailsInputSchema>;
-
-export const AgriBotItemDetailsOutputSchema = z.object({
-    overview: z.string().describe("A detailed and engaging overview of the item. For a crop/variety, describe its significance, appearance, and key characteristics. For a location-specific query, describe the agricultural landscape of that area regarding the crop. For a pesticide, explain what it is and its general purpose."),
-    cultivation_details: z.string().describe("For crops/varieties, provide comprehensive cultivation practices (soil, planting, irrigation, harvesting). For location-specific queries, detail the common practices for that crop in that Indian state/city. For pesticides, describe best practices for application, timing, and integration into a pest management plan."),
-    pest_and_disease_management: z.string().describe("For crops/varieties/locations, detail common pests and diseases and recommended management strategies (both chemical and organic). For pesticides, list specific pests/diseases it targets and its mode of action."),
-    market_information: z.string().describe("Provide information on the economic importance, major markets, and price trends. For crops/varieties/locations, mention the main producing states/cities in India and its economic impact there. For pesticides, mention its market presence and common brand names."),
-});
-export type AgriBotItemDetailsOutput = z.infer<typeof AgriBotItemDetailsOutputSchema>;
+import {
+  AgriBotItemDetailsInputSchema,
+  AgriBotItemDetailsOutputSchema,
+  type AgriBotItemDetailsInput,
+  type AgriBotItemDetailsOutput,
+} from './agri-bot-intelligent-search-schemas';
 
 
 export async function agriBotItemDetails(input: AgriBotItemDetailsInput): Promise<AgriBotItemDetailsOutput> {

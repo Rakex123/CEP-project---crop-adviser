@@ -5,7 +5,7 @@ import { agriBotGeneralAdvice } from "@/ai/flows/agri-bot-general-advice";
 import { agriBotIntelligentSearch } from "@/ai/flows/agri-bot-intelligent-search";
 import { agriBotItemDetails } from "@/ai/flows/agri-bot-item-details";
 import type { AgriBotIntelligentSearchOutput } from "@/ai/flows/agri-bot-intelligent-search-schemas";
-import type { AgriBotItemDetailsOutput } from "@/ai/flows/agri-bot-item-details";
+import type { AgriBotItemDetailsOutput } from "@/ai/flows/agri-bot-intelligent-search-schemas";
 import { crops } from "@/lib/crop-data";
 import { pesticides } from "@/lib/pesticide-data";
 
