@@ -28,22 +28,22 @@ type VideoOutput = z.infer<typeof VideoOutputSchema>;
 
 const videoRequests = [
     {
-        id: 'traditional-farming',
-        prompt: 'A cinematic, high-resolution video showcasing traditional Indian farming. Farmers working in lush green paddy fields with bullocks, set against a beautiful sunrise.',
-        title: 'Rooted in Tradition',
-        description: 'Harnessing the wisdom of generations. SmartCrop Advisor blends traditional knowledge with modern AI.',
+        id: 'wheat-harvest',
+        prompt: 'A breathtaking aerial drone shot of vast, golden wheat fields in Punjab, India, during harvest time, with combines moving methodically through the crops under a clear blue sky.',
+        title: 'The Heart of the Harvest',
+        description: 'From the breadbasket of India to your table. Our insights help optimize every stage of cultivation.',
     },
     {
-        id: 'diverse-landscapes',
-        prompt: 'A dynamic, high-resolution video showing diverse Indian agricultural landscapes: terraced tea gardens in the hills, golden wheat fields in the plains, and vibrant spice farms in the south. Smooth transitions.',
-        title: 'India\'s Agricultural Diversity',
-        description: 'From the mountains to the coasts, discover the ideal crops for every unique region of India.',
+        id: 'saffron-kashmir',
+        prompt: 'A close-up, vibrant video of women in colorful traditional attire carefully harvesting delicate saffron flowers in the fields of Kashmir during sunrise.',
+        title: 'Precision in Every Petal',
+        description: 'Supporting high-value crops with specialized data and AI-driven guidance for delicate farming operations.',
     },
     {
-        id: 'nature-and-farming',
-        prompt: 'A beautiful, high-resolution video of a farmer tending to crops in harmony with nature. A gentle stream flows by, and birds fly overhead in a clear blue sky. Golden hour lighting.',
-        title: 'Sustainable Farming, Future Growth',
-        description: 'Our AI promotes eco-friendly practices for a healthier planet and more profitable harvests.',
+        id: 'spice-plantation',
+        prompt: 'A cinematic tracking shot through a lush spice plantation in Kerala, India. The camera moves past cardamom plants, black pepper vines, and cinnamon trees, with sunlight filtering through the canopy.',
+        title: 'A Legacy of Spices',
+        description: 'Unlock the potential of your land with our AI, tailored for the unique climates of India\'s spice coast.',
     },
 ];
 
