@@ -28,22 +28,22 @@ type VideoOutput = z.infer<typeof VideoOutputSchema>;
 
 const videoRequests = [
     {
-        id: 'crop-advisor',
-        prompt: 'A cinematic, high-resolution video of a farmer using a tablet in a lush green field, with data overlays showing crop health. Golden hour lighting.',
-        title: 'SmartCrop Advisor',
-        description: 'AI-powered insights for modern farming. Discover the perfect crops for your land with real-time data and expert analysis.',
+        id: 'traditional-farming',
+        prompt: 'A cinematic, high-resolution video showcasing traditional Indian farming. Farmers working in lush green paddy fields with bullocks, set against a beautiful sunrise.',
+        title: 'Rooted in Tradition',
+        description: 'Harnessing the wisdom of generations. SmartCrop Advisor blends traditional knowledge with modern AI.',
     },
     {
-        id: 'knowledge-hub',
-        prompt: 'A dynamic, high-resolution video showing a split screen of diverse Indian agricultural landscapes: rice paddies, wheat fields, and cotton farms. Smooth transitions.',
-        title: 'Intelligent Knowledge Hub',
-        description: 'Explore a vast database of crops, varieties, and location-specific farming techniques for India.',
+        id: 'diverse-landscapes',
+        prompt: 'A dynamic, high-resolution video showing diverse Indian agricultural landscapes: terraced tea gardens in the hills, golden wheat fields in the plains, and vibrant spice farms in the south. Smooth transitions.',
+        title: 'India\'s Agricultural Diversity',
+        description: 'From the mountains to the coasts, discover the ideal crops for every unique region of India.',
     },
     {
-        id: 'ai-recommendations',
-        prompt: 'An animated, high-resolution video illustrating data points (temperature, rainfall, soil type) flowing into a central brain icon, which then outputs a glowing plant icon.',
-        title: 'AI-Powered Recommendations',
-        description: 'Our advanced AI analyzes your environmental conditions to suggest the most profitable and sustainable crops.',
+        id: 'nature-and-farming',
+        prompt: 'A beautiful, high-resolution video of a farmer tending to crops in harmony with nature. A gentle stream flows by, and birds fly overhead in a clear blue sky. Golden hour lighting.',
+        title: 'Sustainable Farming, Future Growth',
+        description: 'Our AI promotes eco-friendly practices for a healthier planet and more profitable harvests.',
     },
 ];
 
