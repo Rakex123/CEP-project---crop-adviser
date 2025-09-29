@@ -83,7 +83,7 @@ export default function UnifiedSearchClient() {
             <Link key={item.id} href={`/crop-search/${item.type}/${item.id}`} passHref>
                 <InfoCard
                 item={item}
-                style={{ animationDelay: `${index * 30}ms`, animation: 'fadeInUp 0.5s ease-out forwards', opacity: 0 }}
+                style={{ animationDelay: `${index * 30}ms` }}
                 />
             </Link>
           ))}
@@ -104,6 +104,10 @@ export default function UnifiedSearchClient() {
             opacity: 1;
             transform: translateY(0);
           }
+        }
+        .info-card-animate {
+            opacity: 0;
+            animation: fadeInUp 0.5s ease-out forwards;
         }
       `}</style>
     </div>

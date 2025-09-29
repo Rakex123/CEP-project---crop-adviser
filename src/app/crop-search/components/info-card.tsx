@@ -50,7 +50,7 @@ export default function InfoCard({ item, style }: InfoCardProps) {
   const placeholder: ImagePlaceholder | undefined = PlaceHolderImages.find(p => p.id === item.image);
 
   return (
-    <Card className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1.5 flex flex-col" style={style}>
+    <Card className="overflow-hidden transition-all hover:shadow-xl hover:-translate-y-1.5 flex flex-col info-card-animate" style={style}>
       {placeholder && (
         <div className="relative w-full h-48">
           <Image
