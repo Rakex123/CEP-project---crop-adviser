@@ -4,16 +4,14 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Slider } from '@/components/ui/slider';
-import { formatNumber } from '@/lib/utils';
+import { Input } from '@/components/ui/input';
 import { ArrowLeft } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+
 
 export type PredictionFormInputs = {
-  temperature: number;
-  humidity: number;
-  rainfall: number;
-  soilType: 'Loamy' | 'Clayey' | 'Sandy' | 'Black Cotton' | 'Alluvial';
+  latitude: number;
+  longitude: number;
 };
 
 type PredictionFormProps = {
@@ -22,14 +20,25 @@ type PredictionFormProps = {
 };
 
 export default function PredictionForm({ onPredict, onBack }: PredictionFormProps) {
-  const [temperature, setTemperature] = useState(25);
-  const [humidity, setHumidity] = useState(70);
-  const [rainfall, setRainfall] = useState(1000);
-  const [soilType, setSoilType] = useState<PredictionFormInputs['soilType']>('Loamy');
+  const [latitude, setLatitude] = useState('');
+  const [longitude, setLongitude] = useState('');
+  const { toast } = useToast();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onPredict({ temperature, humidity, rainfall, soilType });
+    const lat = parseFloat(latitude);
+    const lon = parseFloat(longitude);
+
+    if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+      toast({
+        variant: "destructive",
+        title: "Invalid Coordinates",
+        description: "Please enter valid latitude (-90 to 90) and longitude (-180 to 180).",
+      });
+      return;
+    }
+
+    onPredict({ latitude: lat, longitude: lon });
   };
 
   return (
@@ -40,70 +49,42 @@ export default function PredictionForm({ onPredict, onBack }: PredictionFormProp
               <ArrowLeft />
            </Button>
             <div>
-              <CardTitle className="font-headline">Manual Prediction</CardTitle>
-              <CardDescription>Enter the conditions for your farm to get a recommendation.</CardDescription>
+              <CardTitle className="font-headline">Manual Location Prediction</CardTitle>
+              <CardDescription>Enter the coordinates of your farm to get a recommendation.</CardDescription>
             </div>
         </div>
       </CardHeader>
       <form onSubmit={handleSubmit}>
-        <CardContent className="space-y-8">
-          <div className="grid gap-2">
-            <Label htmlFor="temperature" className="flex justify-between">
-              <span>Temperature (°C)</span>
-              <span className="text-primary font-semibold">{temperature}°C</span>
-            </Label>
-            <Slider
-              id="temperature"
-              min={0}
-              max={50}
-              step={1}
-              value={[temperature]}
-              onValueChange={(value) => setTemperature(value[0])}
-            />
+        <CardContent className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+             <div className="grid gap-2">
+              <Label htmlFor="latitude">Latitude</Label>
+              <Input
+                id="latitude"
+                type="number"
+                placeholder="e.g., 28.6139"
+                value={latitude}
+                onChange={(e) => setLatitude(e.target.value)}
+                step="any"
+                required
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="longitude">Longitude</Label>
+              <Input
+                id="longitude"
+                type="number"
+                placeholder="e.g., 77.2090"
+                value={longitude}
+                onChange={(e) => setLongitude(e.target.value)}
+                step="any"
+                required
+              />
+            </div>
           </div>
-          <div className="grid gap-2">
-            <Label htmlFor="humidity" className="flex justify-between">
-              <span>Humidity (%)</span>
-              <span className="text-primary font-semibold">{humidity}%</span>
-            </Label>
-            <Slider
-              id="humidity"
-              min={0}
-              max={100}
-              step={1}
-              value={[humidity]}
-              onValueChange={(value) => setHumidity(value[0])}
-            />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="rainfall" className="flex justify-between">
-              <span>Annual Rainfall (mm)</span>
-               <span className="text-primary font-semibold">{formatNumber(rainfall)} mm</span>
-            </Label>
-            <Slider
-              id="rainfall"
-              min={100}
-              max={3000}
-              step={50}
-              value={[rainfall]}
-              onValueChange={(value) => setRainfall(value[0])}
-            />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="soilType">Soil Type</Label>
-            <Select onValueChange={(value: any) => setSoilType(value)} defaultValue={soilType}>
-              <SelectTrigger id="soilType">
-                <SelectValue placeholder="Select a soil type" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Loamy">Loamy</SelectItem>
-                <SelectItem value="Clayey">Clayey</SelectItem>
-                <SelectItem value="Sandy">Sandy</SelectItem>
-                <SelectItem value="Black Cotton">Black Cotton</SelectItem>
-                <SelectItem value="Alluvial">Alluvial</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+          <p className="text-xs text-muted-foreground">
+            You can use an online tool to find the latitude and longitude of your location.
+          </p>
         </CardContent>
         <CardFooter>
           <Button type="submit" className="w-full">Get Recommendation</Button>

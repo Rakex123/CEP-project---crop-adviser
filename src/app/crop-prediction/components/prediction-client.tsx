@@ -9,7 +9,6 @@ import type { AutoCropRecommenderOutput } from '@/ai/flows/auto-crop-recommender
 import { Loader2, LocateFixed, Edit } from 'lucide-react';
 import PredictionForm from './prediction-form';
 import type { PredictionFormInputs } from './prediction-form';
-import { crops } from '@/lib/crop-data';
 import { Card, CardContent } from '@/components/ui/card';
 
 type RecommendationResult = AutoCropRecommenderOutput;
@@ -51,7 +50,16 @@ export default function PredictionClient() {
           description = "Location access was denied. Please enable location permissions in your browser settings to use this feature.";
           setPermissionDenied(true);
       } else if (err.message.includes("API key")) {
-          description = "The weather service is not configured. Please contact the administrator.";
+          description = "The weather service is not configured. Using mock data as a fallback.";
+           // Continue with mock data
+          const result = await getAutoRecommendation({ latitude: 20.5937, longitude: 78.9629 }); // Default to India
+          setRecommendationResult(result);
+          setView('results');
+          toast({
+            title: "Using Fallback Data",
+            description,
+          });
+          return;
       }
       
       toast({
@@ -65,52 +73,29 @@ export default function PredictionClient() {
   
   const handleManualPrediction = async (inputs: PredictionFormInputs) => {
     setView('loading');
-    setLoadingMessage("Analyzing manual inputs...");
+    setLoadingMessage("Fetching weather & analyzing conditions for your location...");
     
-    // This is a placeholder for a real AI call with manual data.
-    // For now, we'll find a crop that roughly matches the inputs.
-    await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate AI thinking
-    
-    const findBestMatch = () => {
-      let bestMatch = crops[0];
-      let bestScore = -1;
+    try {
+      const result = await getAutoRecommendation({
+        latitude: inputs.latitude,
+        longitude: inputs.longitude,
+      });
 
-      for (const crop of crops) {
-          let score = 0;
-          if (inputs.temperature >= crop.temperature.min && inputs.temperature <= crop.temperature.max) score++;
-          if (inputs.humidity >= crop.humidity.min && inputs.humidity <= crop.humidity.max) score++;
-          if (inputs.rainfall >= crop.rainfall.min && inputs.rainfall <= crop.rainfall.max) score++;
-          if (crop.soil.includes(inputs.soilType)) score++;
-          
-          if(score > bestScore) {
-              bestScore = score;
-              bestMatch = crop;
-          }
+      setRecommendationResult(result);
+      setView('results');
+
+      if (result && result.recommendations.length > 0) {
+        await savePrediction(result);
       }
-      return bestMatch;
+    } catch (err: any) {
+       console.error(err);
+       toast({
+        variant: "destructive",
+        title: "Prediction Failed",
+        description: "Could not fetch data for the specified location. Please check the coordinates and try again.",
+      });
+      setView('manual_form');
     }
-    
-    const matchedCrop = findBestMatch();
-    
-    const mockResult: RecommendationResult = {
-      recommendations: [{
-        crop: matchedCrop,
-        reasoning: `Based on your manual input, ${matchedCrop.name} appears to be a strong candidate. The conditions you provided align well with its known requirements for temperature, humidity, rainfall, and soil type.`,
-        confidence: 85 + Math.random() * 10, // Add some randomness
-        cultivation_details: "- Planting season: Varies by region, consult local guides.\n- Irrigation: Requires regular watering during dry spells.\n- Fertilization: A balanced NPK fertilizer is recommended.",
-        pest_management: "- Common pests: Aphids and mites.\n- Treatment: Neem oil or other suitable pesticides can be effective."
-      }],
-      inputs: {
-        temperature: inputs.temperature,
-        humidity: inputs.humidity,
-        rainfall: inputs.rainfall,
-        soilType: inputs.soilType,
-      }
-    };
-    
-    setRecommendationResult(mockResult);
-    setView('results');
-    await savePrediction(mockResult);
   }
 
   const reset = () => {
@@ -155,11 +140,11 @@ export default function PredictionClient() {
             {permissionDenied && <p className="text-xs text-destructive">Enable location permissions to use this feature.</p>}
         </div>
         <div className="flex flex-col items-center text-center space-y-4 p-4 rounded-lg border-2 border-dashed">
-            <h2 className="text-2xl font-headline">Manual Prediction</h2>
-            <p className="text-muted-foreground">Enter the conditions for your farm manually to get tailored recommendations.</p>
+            <h2 className="text-2xl font-headline">Manual Location</h2>
+            <p className="text-muted-foreground">Enter coordinates for your farm to get recommendations for a specific location.</p>
             <Button onClick={() => setView('manual_form')} variant="secondary" className="w-full">
                 <Edit className="mr-2" />
-                Enter Conditions Manually
+                Enter Coordinates Manually
             </Button>
         </div>
       </CardContent>
