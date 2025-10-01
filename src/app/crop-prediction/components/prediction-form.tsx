@@ -2,22 +2,30 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
 import { formatNumber } from '@/lib/utils';
-import type { PredictionInputs } from './prediction-client';
+import { ArrowLeft } from 'lucide-react';
 
-type PredictionFormProps = {
-  onPredict: (inputs: PredictionInputs) => void;
+export type PredictionFormInputs = {
+  temperature: number;
+  humidity: number;
+  rainfall: number;
+  soilType: 'Loamy' | 'Clayey' | 'Sandy' | 'Black Cotton' | 'Alluvial';
 };
 
-export default function PredictionForm({ onPredict }: PredictionFormProps) {
+type PredictionFormProps = {
+  onPredict: (inputs: PredictionFormInputs) => void;
+  onBack: () => void;
+};
+
+export default function PredictionForm({ onPredict, onBack }: PredictionFormProps) {
   const [temperature, setTemperature] = useState(25);
   const [humidity, setHumidity] = useState(70);
   const [rainfall, setRainfall] = useState(1000);
-  const [soilType, setSoilType] = useState<'Loamy' | 'Clayey' | 'Sandy' | 'Black Cotton' | 'Alluvial'>('Loamy');
+  const [soilType, setSoilType] = useState<PredictionFormInputs['soilType']>('Loamy');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,7 +35,15 @@ export default function PredictionForm({ onPredict }: PredictionFormProps) {
   return (
     <Card className="w-full max-w-2xl mx-auto">
       <CardHeader>
-        <CardTitle className="font-headline">Enter Environmental Conditions</CardTitle>
+        <div className="flex items-center gap-4">
+           <Button variant="ghost" size="icon" onClick={onBack}>
+              <ArrowLeft />
+           </Button>
+            <div>
+              <CardTitle className="font-headline">Manual Prediction</CardTitle>
+              <CardDescription>Enter the conditions for your farm to get a recommendation.</CardDescription>
+            </div>
+        </div>
       </CardHeader>
       <form onSubmit={handleSubmit}>
         <CardContent className="space-y-8">

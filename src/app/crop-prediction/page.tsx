@@ -6,7 +6,7 @@ export default function CropPredictionPage() {
       <header className="text-center mb-12">
         <h1 className="text-4xl font-headline font-bold">AI Crop Recommendation</h1>
         <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
-          Your farm’s optimal crop is predicted automatically based on your real-time weather and location.
+          Get an instant recommendation. Use your current location for an automatic analysis or enter conditions manually.
         </p>
       </header>
       <PredictionClient />
