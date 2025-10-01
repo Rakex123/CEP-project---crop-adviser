@@ -4,19 +4,16 @@ import AuthForm from '../components/auth-form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 
-export default function LoginPage({
-  searchParams,
-}: {
-  searchParams?: { [key: string]: string | string[] | undefined };
-}) {
+export default function LoginPage() {
   const { user, loading } = useAuth();
   const router = useRouter();
-  const needsLogin = searchParams?.redirect;
+  const searchParams = useSearchParams();
+  const needsLogin = searchParams.get('redirect');
 
   useEffect(() => {
     // If the user is logged in and not in a loading state, redirect them away from the login page.
