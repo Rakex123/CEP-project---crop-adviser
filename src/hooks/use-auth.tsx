@@ -70,7 +70,13 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const value = { user, loading, logIn, signUp, logOut };
 
-  return <AuthContext.Provider value={value}>{!loading && children}</AuthContext.Provider>;
+  // Do not render children until authentication status is determined
+  // This prevents flashing of content or rendering blank pages on protected routes
+  if (loading) {
+    return null;
+  }
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = () => {
