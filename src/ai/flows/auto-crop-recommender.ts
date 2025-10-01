@@ -84,7 +84,7 @@ const recommendPrompt = ai.definePrompt({
         })
     },
     output: { schema: AutoCropRecommenderOutputSchema },
-    prompt: `You are an expert AI Agronomist for India. Your task is to recommend the best crop for a given set of conditions.
+    prompt: `You are an expert AI Agronomist for India. Your task is to recommend the top 3 best crops for a given set of conditions.
 
 Here is the available data for all possible crops, including their ideal conditions and best growing regions in India:
 {{{cropData}}}
@@ -96,11 +96,13 @@ Here are the current conditions at the user's location:
 - Soil Type: {{{soilType}}}
 
 Your task:
-1.  Analyze the provided conditions.
-2.  Compare these conditions against the optimal ranges for each crop in the dataset. Also consider the crop's suitability for different soil types.
-3.  Select the single best crop that is most suitable. The decision should be a balance of all factors.
-4.  Calculate a confidence score from 0 to 100. This score should reflect how well the current conditions match the crop's ideal requirements. A perfect match across all parameters should be ~95-98% confidence. If one or more parameters are slightly off, lower the score accordingly. If a key parameter like rainfall is far off, the confidence should be significantly lower.
-5.  Write a clear, concise reason for your recommendation (2-3 sentences). Explain how the conditions (temperature, humidity, rainfall, and soil) align with the chosen crop's needs. Mentioning the suitability for the soil type is important.
-6.  Return the result in the specified JSON format, including the chosen crop's data from the provided list, your generated reason, the confidence score, and the input values you used.
+1.  **Analyze and Select:** Analyze the conditions and select the top 3 most suitable crops from the dataset. The decision should be a balance of all factors.
+2.  **Order Recommendations:** Order the list of 3 recommendations from most suitable to least suitable.
+3.  **Calculate Confidence:** For each of the 3 crops, calculate a confidence score from 0 to 100. This score should reflect how well the current conditions match the crop's ideal requirements. A perfect match should be ~95-98%. A near miss on one parameter might be 80-90%. A significant mismatch on a key parameter like rainfall should result in a much lower score (e.g., < 60%).
+4.  **Generate Detailed Explanations:** For each crop, provide the following detailed information using markdown for formatting (like bullet points):
+    *   **reasoning:** A detailed, well-researched paragraph explaining *why* this crop is a good match. It must analyze how the crop's needs align with the given temperature, humidity, rainfall, and soil type. Mention regional suitability if possible.
+    *   **cultivation_details:** A bulleted list of 3-4 key cultivation practices (e.g., planting time, irrigation methods, harvesting notes).
+    *   **pest_management:** A bulleted list of 2-3 common pests/diseases for this crop and their recommended treatments (can be chemical or organic).
+5.  **Return the Result:** Return a single JSON object containing the 'inputs' you used and the 'recommendations' array you generated, following the specified output schema precisely.
 `,
 });

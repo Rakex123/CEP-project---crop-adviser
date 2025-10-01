@@ -8,8 +8,7 @@ import { autoCropRecommender } from "@/ai/flows/auto-crop-recommender";
 import type { AgriBotIntelligentSearchOutput } from "@/ai/flows/agri-bot-intelligent-search-schemas";
 import type { AgriBotItemDetailsOutput } from "@/ai/flows/agri-bot-intelligent-search-schemas";
 import type { AutoCropRecommenderOutput } from "@/ai/flows/auto-crop-recommender-schemas";
-import { crops } from "@/lib/crop-data";
-import { pesticides } from "@/lib/pesticide-data";
+
 
 export async function getAutoRecommendation(coords: { latitude: number; longitude: number; }): Promise<AutoCropRecommenderOutput> {
   const result = await autoCropRecommender({
@@ -60,9 +59,18 @@ export async function runIntelligentSearch(query: string): Promise<AgriBotIntell
 }
 
 
-export async function savePrediction(predictionData: { crop: string; inputs: any, reason: string, confidence: number }) {
+export async function savePrediction(predictionData: AutoCropRecommenderOutput) {
   // This is a placeholder. In a real app, you would save to a database.
-  console.log("Saving prediction (prototype):", predictionData);
+  // We'll log the top recommendation
+  const topCrop = predictionData.recommendations[0];
+  if(topCrop) {
+      console.log("Saving prediction (prototype):", {
+          crop: topCrop.crop.name,
+          inputs: predictionData.inputs,
+          reason: topCrop.reasoning,
+          confidence: topCrop.confidence,
+      });
+  }
   // In a real implementation you might have:
   /*
   const user = auth.currentUser;

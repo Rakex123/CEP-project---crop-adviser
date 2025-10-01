@@ -8,25 +8,19 @@ import { Button } from '@/components/ui/button';
 import type { AutoCropRecommenderOutput } from '@/ai/flows/auto-crop-recommender-schemas';
 import { Loader2, LocateFixed } from 'lucide-react';
 
-export type PredictionInputs = {
-  temperature: number;
-  humidity: number;
-  rainfall: number;
-  soilType: 'Loamy' | 'Clayey' | 'Sandy' | 'Black Cotton' | 'Alluvial';
-};
 
 // The Recommendation type should match the output of our AI flow
-type Recommendation = AutoCropRecommenderOutput;
+type RecommendationResult = AutoCropRecommenderOutput;
 
 export default function PredictionClient() {
-  const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
+  const [recommendationResult, setRecommendationResult] = useState<RecommendationResult | null>(null);
   const [loading, setLoading] = useState(true); // Start loading on mount
   const [loadingMessage, setLoadingMessage] = useState("Getting your location...");
   const [permissionDenied, setPermissionDenied] = useState(false);
   const { toast } = useToast();
 
   const fetchAndPredict = useCallback(async () => {
-    setRecommendation(null);
+    setRecommendationResult(null);
     try {
       setLoading(true);
       setPermissionDenied(false);
@@ -42,15 +36,12 @@ export default function PredictionClient() {
       setLoadingMessage("Fetching real-time weather & analyzing conditions...");
       const result = await getAutoRecommendation({ latitude, longitude });
       
-      setRecommendation(result);
+      setRecommendationResult(result);
 
       // 3️⃣ Save prediction
-      await savePrediction({
-        crop: result.crop.name,
-        inputs: result.inputs,
-        reason: result.reason,
-        confidence: result.confidence,
-      });
+      if (result && result.recommendations.length > 0) {
+        await savePrediction(result);
+      }
 
     } catch (err: any) {
       console.error(err);
@@ -91,10 +82,10 @@ export default function PredictionClient() {
     );
   }
 
-  if (recommendation) {
+  if (recommendationResult && recommendationResult.recommendations.length > 0) {
     return (
       <div className="flex flex-col items-center">
-        <RecommendationDisplay recommendation={recommendation} />
+        <RecommendationDisplay result={recommendationResult} />
         <Button onClick={handleRetry} className="mt-8">
           Make Another Prediction
         </Button>
