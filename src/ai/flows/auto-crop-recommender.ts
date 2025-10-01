@@ -25,24 +25,32 @@ const autoCropRecommenderFlow = ai.defineFlow(
     outputSchema: AutoCropRecommenderOutputSchema,
   },
   async (input) => {
+    let temperature: number;
+    let humidity: number;
+    let rainfall: number;
+
     // 1. Fetch weather data
     const apiKey = process.env.OPENWEATHERMAP_API_KEY;
     if (!apiKey || apiKey === "YOUR_API_KEY_HERE") {
-        throw new Error("OpenWeatherMap API key is not configured in .env file.");
+        console.warn("OpenWeatherMap API key not configured. Using mock weather data.");
+        // Using mock data as a fallback
+        temperature = 28; // Typical temperature for a moderate climate
+        humidity = 75;    // Average humidity
+        rainfall = 1200;  // Average annual rainfall in mm for many regions
+    } else {
+        const weatherRes = await fetch(
+          `https://api.openweathermap.org/data/2.5/weather?lat=${input.latitude}&lon=${input.longitude}&appid=${apiKey}&units=metric`
+        );
+        if (!weatherRes.ok) {
+            throw new Error(`Failed to fetch weather data: ${weatherRes.statusText}`);
+        }
+        const weatherData = await weatherRes.json();
+        
+        temperature = weatherData.main.temp;
+        humidity = weatherData.main.humidity;
+        // OpenWeatherMap free tier doesn't provide reliable rainfall aggregates. We'll use a fallback and let the AI know.
+        rainfall = (weatherData.rain?.['1h'] || 0) * 24 * 365; // rough annual estimate, default to 0 if not present
     }
-
-    const weatherRes = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?lat=${input.latitude}&lon=${input.longitude}&appid=${apiKey}&units=metric`
-    );
-    if (!weatherRes.ok) {
-        throw new Error(`Failed to fetch weather data: ${weatherRes.statusText}`);
-    }
-    const weatherData = await weatherRes.json();
-    
-    const temperature = weatherData.main.temp;
-    const humidity = weatherData.main.humidity;
-    // OpenWeatherMap free tier doesn't provide reliable rainfall aggregates. We'll use a fallback and let the AI know.
-    const rainfall = (weatherData.rain?.['1h'] || 0) * 24 * 365; // rough annual estimate, default to 0 if not present
     
     // For this prototype, we'll use a default soil type.
     const soilType = "Loamy";
