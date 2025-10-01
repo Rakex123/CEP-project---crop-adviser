@@ -7,7 +7,7 @@ import { agriBotItemDetails } from "@/ai/flows/agri-bot-item-details";
 import { autoCropRecommender } from "@/ai/flows/auto-crop-recommender";
 import type { AgriBotIntelligentSearchOutput } from "@/ai/flows/agri-bot-intelligent-search-schemas";
 import type { AgriBotItemDetailsOutput } from "@/ai/flows/agri-bot-intelligent-search-schemas";
-import type { AutoCropRecommenderOutput } from "@/ai/flows/auto-crop-recommender";
+import type { AutoCropRecommenderOutput } from "@/ai/flows/auto-crop-recommender-schemas";
 import { crops } from "@/lib/crop-data";
 import { pesticides } from "@/lib/pesticide-data";
 

@@ -3,42 +3,13 @@
  * @fileOverview An AI flow to automatically recommend a crop based on user location and real-time weather data.
  *
  * - autoCropRecommender - A function that provides an automated crop recommendation.
- * - AutoCropRecommenderInput - The input type for the function.
- * - AutoCropRecommenderOutput - The return type for the function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 import { crops } from '@/lib/crop-data';
-
-// Define input schema with latitude and longitude
-const AutoCropRecommenderInputSchema = z.object({
-  latitude: z.number().describe('The latitude of the user\'s location.'),
-  longitude: z.number().describe('The longitude of the user\'s location.'),
-});
-export type AutoCropRecommenderInput = z.infer<typeof AutoCropRecommenderInputSchema>;
-
-
-// Define a detailed output schema
-export const AutoCropRecommenderOutputSchema = z.object({
-  crop: z.object({
-    name: z.string().describe("The name of the recommended crop."),
-    image: z.string().describe("An ID for a placeholder image for the crop."),
-    temperature: z.object({ min: z.number(), max: z.number() }),
-    humidity: z.object({ min: z.number(), max: z.number() }),
-    rainfall: z.object({ min: z.number(), max: z.number() }),
-  }),
-  reason: z.string().describe("A detailed explanation of why this crop was recommended based on the provided weather and soil data."),
-  confidence: z.number().min(0).max(100).describe("A confidence score (0-100) for the recommendation."),
-  inputs: z.object({
-    temperature: z.number().describe("The temperature used for the prediction."),
-    humidity: z.number().describe("The humidity used for the prediction."),
-    rainfall: z.number().describe("The estimated annual rainfall used for the prediction."),
-    soilType: z.enum(['Loamy', 'Clayey', 'Sandy', 'Black Cotton', 'Alluvial']).describe("The soil type used for the prediction."),
-  }),
-});
-export type AutoCropRecommenderOutput = z.infer<typeof AutoCropRecommenderOutputSchema>;
-
+import type { AutoCropRecommenderInput, AutoCropRecommenderOutput } from './auto-crop-recommender-schemas';
+import { AutoCropRecommenderInputSchema, AutoCropRecommenderOutputSchema } from './auto-crop-recommender-schemas';
 
 // The main exported function that will be called by the server action
 export async function autoCropRecommender(input: AutoCropRecommenderInput): Promise<AutoCropRecommenderOutput> {

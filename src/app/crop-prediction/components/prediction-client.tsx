@@ -5,7 +5,7 @@ import RecommendationDisplay from './recommendation-display';
 import { savePrediction, getAutoRecommendation } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
-import type { AutoCropRecommenderOutput } from '@/ai/flows/auto-crop-recommender';
+import type { AutoCropRecommenderOutput } from '@/ai/flows/auto-crop-recommender-schemas';
 import { Loader2, LocateFixed } from 'lucide-react';
 
 export type PredictionInputs = {

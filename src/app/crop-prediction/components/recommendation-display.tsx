@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { Lightbulb, Droplets, Thermometer, Wind, CheckCircle2 } from 'lucide-react';
-import type { AutoCropRecommenderOutput } from '@/ai/flows/auto-crop-recommender';
+import type { AutoCropRecommenderOutput } from '@/ai/flows/auto-crop-recommender-schemas';
 import { Progress } from '@/components/ui/progress';
 
 type RecommendationDisplayProps = {
