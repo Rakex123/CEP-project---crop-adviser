@@ -13,14 +13,14 @@ export default function LoginPage() {
   const { user, loading } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const needsLogin = searchParams.get('redirect');
+  const redirectUrl = searchParams.get('redirect');
 
   useEffect(() => {
     // If the user is logged in and not in a loading state, redirect them away from the login page.
     if (user && !loading) {
-      router.push('/');
+      router.push(redirectUrl || '/');
     }
-  }, [user, loading, router]);
+  }, [user, loading, router, redirectUrl]);
   
   // While checking auth state, show a loading skeleton.
   if (loading || user) {
@@ -40,7 +40,7 @@ export default function LoginPage() {
   // Only show the login form if the user is not logged in.
   return (
     <div className="container flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center py-12">
-       {needsLogin && (
+       {redirectUrl && (
         <Alert className="max-w-sm mb-6 bg-accent border-accent-foreground/20">
           <Terminal className="h-4 w-4" />
           <AlertTitle>Authentication Required</AlertTitle>
