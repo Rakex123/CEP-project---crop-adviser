@@ -4,8 +4,6 @@ import Image from 'next/image';
 import { PlaceHolderImages, findImage, findImages } from '@/lib/placeholder-images';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { BrainCircuit, BookOpen, UserCheck, Target, Bot, CheckCircle2 } from 'lucide-react';
-import HeroCarousel from '@/components/hero-carousel';
-import { generateHomePageVideos } from '@/ai/flows/generate-videos';
 
 type HomePageProps = {
   searchParams?: { [key: string]: string | string[] | undefined };
@@ -53,16 +51,64 @@ const howItWorks = [
 
 export default async function Home({ searchParams }: HomePageProps) {
   const aboutImage = PlaceHolderImages.find(p => p.id === 'jute-stalks');
-  
-  // Generate videos - this is a server-side operation
-  const videoData = await generateHomePageVideos();
+  const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
   
   const howItWorksImages = findImages(howItWorks.map(s => s.imageId));
+  
+  const status = searchParams?.status;
+  
+  const WelcomeMessage = () => {
+    if (status === 'welcome') {
+      return (
+        <h1 className="font-headline text-5xl font-bold tracking-tight text-white md:text-7xl lg:text-8xl">
+          Welcome to SmartCrop Advisor!
+        </h1>
+      );
+    }
+    if (status === 'welcome_back') {
+      return (
+        <h1 className="font-headline text-5xl font-bold tracking-tight text-white md:text-7xl lg:text-8xl">
+          Welcome Back!
+        </h1>
+      );
+    }
+    return (
+       <h1 className="font-headline text-5xl font-bold tracking-tight text-white md:text-7xl lg:text-8xl">
+        SmartCrop Advisor
+      </h1>
+    )
+  }
 
   return (
     <>
       <div className="relative flex flex-1 flex-col">
-        <HeroCarousel videos={videoData} searchParams={searchParams} />
+        <section className="relative w-full h-[80vh] flex flex-col items-center justify-center text-center text-white">
+          {heroImage && (
+            <Image
+              src={heroImage.imageUrl}
+              alt={heroImage.description}
+              fill
+              className="object-cover -z-10"
+              priority
+              data-ai-hint={heroImage.imageHint}
+            />
+          )}
+          <div className="absolute inset-0 bg-black/50 z-0" />
+          <div className="container z-10 px-4 space-y-8">
+            <WelcomeMessage />
+             <p className="max-w-3xl mx-auto text-lg text-white/80 md:text-xl lg:text-2xl">
+              AI-powered insights for modern farming. Discover the perfect crops for your land with real-time data and expert analysis.
+            </p>
+            <div className="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:justify-center sm:space-x-4">
+                <Button asChild size="lg" className="text-lg">
+                    <Link href="/crop-prediction">Get Recommendation</Link>
+                </Button>
+                <Button asChild size="lg" variant="secondary" className="text-lg">
+                    <Link href="/crop-search">Explore the Hub</Link>
+                </Button>
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* Features Section */}
