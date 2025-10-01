@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -15,6 +15,7 @@ type AuthFormType = 'login' | 'signup';
 
 export default function AuthForm({ type }: { type: AuthFormType }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { logIn, signUp } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -22,6 +23,8 @@ export default function AuthForm({ type }: { type: AuthFormType }) {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+
+  const redirectUrl = searchParams.get('redirect') || '/';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +42,7 @@ export default function AuthForm({ type }: { type: AuthFormType }) {
       try {
         await logIn({ email, password });
         toast({ title: "Welcome Back!", description: "You have been successfully logged in." });
-        router.push('/?status=welcome_back');
+        router.push(redirectUrl);
       } catch (error) {
         toast({ variant: "destructive", title: "Login Failed", description: "This is a prototype. Login failed." });
         setIsLoading(false);
@@ -59,13 +62,12 @@ export default function AuthForm({ type }: { type: AuthFormType }) {
        try {
         await signUp({ name, email, password });
         toast({ title: "Account Created!", description: "Your account has been successfully created." });
-        router.push('/?status=welcome');
+        router.push(redirectUrl);
       } catch (error) {
         toast({ variant: "destructive", title: "Signup Failed", description: "This is a prototype. Signup failed." });
         setIsLoading(false);
       }
     }
-    // No need to setIsLoading(false) here because of router.push
   };
 
   const isLogin = type === 'login';
