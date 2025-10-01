@@ -9,38 +9,35 @@ import type { AutoCropRecommenderOutput } from '@/ai/flows/auto-crop-recommender
 import { Loader2, LocateFixed, Map } from 'lucide-react';
 import MapPicker from './map-picker';
 import { Card, CardContent } from '@/components/ui/card';
+import LocationConfirmation from './location-confirmation';
+
 
 type RecommendationResult = AutoCropRecommenderOutput;
-type View = 'options' | 'loading' | 'results' | 'map_picker';
+type View = 'options' | 'loading' | 'results' | 'map_picker' | 'confirm_location';
+type Coords = { lat: number; lng: number };
+
 
 export default function PredictionClient() {
   const [recommendationResult, setRecommendationResult] = useState<RecommendationResult | null>(null);
   const [view, setView] = useState<View>('options');
   const [loadingMessage, setLoadingMessage] = useState("Getting your location...");
   const [permissionDenied, setPermissionDenied] = useState(false);
+  const [detectedCoords, setDetectedCoords] = useState<Coords | null>(null);
   const { toast } = useToast();
 
   const handleAutomaticPrediction = useCallback(async () => {
-    setRecommendationResult(null);
     setView('loading');
+    setLoadingMessage("Getting your location...");
     try {
       setPermissionDenied(false);
 
-      setLoadingMessage("Getting your location...");
       const position = await new Promise<GeolocationPosition>((resolve, reject) => {
-        navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 5000 });
+        navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 10000 });
       });
       const { latitude, longitude } = position.coords;
-
-      setLoadingMessage("Fetching real-time weather & analyzing conditions...");
-      const result = await getAutoRecommendation({ latitude, longitude });
       
-      setRecommendationResult(result);
-      setView('results');
-
-      if (result && result.recommendations.length > 0) {
-        await savePrediction(result);
-      }
+      setDetectedCoords({ lat: latitude, lng: longitude });
+      setView('confirm_location');
 
     } catch (err: any) {
       console.error(err);
@@ -48,31 +45,20 @@ export default function PredictionClient() {
       if (err.name === 'GeolocationPositionError' && err.code === 1) {
           description = "Location access was denied. Please enable location permissions in your browser settings to use this feature.";
           setPermissionDenied(true);
-      } else if (err.message.includes("OpenWeatherMap API key is not configured")) {
-          description = "The weather service is not configured. Using mock data as a fallback.";
-           // Continue with mock data
-          const result = await getAutoRecommendation({ latitude: 20.5937, longitude: 78.9629 }); // Default to India
-          setRecommendationResult(result);
-          setView('results');
-          toast({
-            title: "Using Fallback Data",
-            description,
-          });
-          return;
       }
       
       toast({
         variant: "destructive",
-        title: "Prediction Failed",
+        title: "Location Failed",
         description: description,
       });
-      setView('options'); // Go back to options on failure
+      setView('options');
     }
   }, [toast]);
   
-  const handleManualPrediction = async (coords: { lat: number; lng: number }) => {
+  const runPrediction = async (coords: Coords) => {
     setView('loading');
-    setLoadingMessage("Fetching weather & analyzing conditions for your selected location...");
+    setLoadingMessage("Fetching real-time weather & analyzing conditions...");
     
     try {
       const result = await getAutoRecommendation({
@@ -88,9 +74,9 @@ export default function PredictionClient() {
       }
     } catch (err: any) {
        console.error(err);
-        let description = "Could not fetch data for the specified location. Please check the coordinates and try again.";
-        if (err.message.includes("OpenWeatherMap API key is not configured")) {
-            description = "The weather service is not configured. Using mock data as a fallback.";
+        let description = "Could not fetch data for the specified location. Please try again.";
+        if (err.message.includes("OpenWeatherMap API key")) {
+            description = "The weather service is not configured correctly. Using mock data as a fallback.";
             // Continue with mock data
             const result = await getAutoRecommendation({ latitude: coords.lat, longitude: coords.lng });
             setRecommendationResult(result);
@@ -107,12 +93,14 @@ export default function PredictionClient() {
         title: "Prediction Failed",
         description: description,
       });
-      setView('map_picker');
+      setView('options');
     }
   }
 
+
   const reset = () => {
     setRecommendationResult(null);
+    setDetectedCoords(null);
     setView('options');
   }
 
@@ -137,7 +125,11 @@ export default function PredictionClient() {
   }
   
   if (view === 'map_picker') {
-    return <MapPicker onPredict={handleManualPrediction} onBack={() => setView('options')} />
+    return <MapPicker onPredict={runPrediction} onBack={() => setView('options')} />
+  }
+
+  if (view === 'confirm_location' && detectedCoords) {
+    return <LocationConfirmation coords={detectedCoords} onConfirm={() => runPrediction(detectedCoords)} onBack={() => setView('options')} />
   }
 
   return (
