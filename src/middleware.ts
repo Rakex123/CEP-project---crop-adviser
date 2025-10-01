@@ -12,11 +12,10 @@ export function middleware(request: NextRequest) {
 
     // If the cookie doesn't exist, redirect to the login page
     if (!isAuthenticated) {
-      const url = request.nextUrl.clone();
-      url.pathname = '/auth/login';
-      // Optionally, you can add a redirect query parameter to return the user to the originally requested page after login.
-      url.searchParams.set('redirect', pathname);
-      return NextResponse.redirect(url);
+      const loginUrl = new URL('/auth/login', request.url);
+      // Pass the original URL as a search parameter to redirect back after login
+      loginUrl.searchParams.set('redirect', pathname);
+      return NextResponse.redirect(loginUrl);
     }
   }
 

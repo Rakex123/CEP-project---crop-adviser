@@ -22,7 +22,7 @@ export default function LoginPage() {
     }
   }, [user, loading, router, redirectUrl]);
   
-  // While checking auth state, show a loading skeleton.
+  // While checking auth state, or if user exists, show a loading skeleton.
   if (loading || user) {
      return (
        <div className="container flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center py-12">
@@ -37,7 +37,7 @@ export default function LoginPage() {
      );
   }
 
-  // Only show the login form if the user is not logged in.
+  // Only show the login form if the user is not logged in and auth state is loaded.
   return (
     <div className="container flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center py-12">
        {redirectUrl && (
