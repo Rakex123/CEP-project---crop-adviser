@@ -6,13 +6,12 @@ import { getAutoRecommendation, savePrediction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import type { AutoCropRecommenderOutput } from '@/ai/flows/auto-crop-recommender-schemas';
-import { Loader2, LocateFixed, Edit } from 'lucide-react';
-import PredictionForm from './prediction-form';
-import type { PredictionFormInputs } from './prediction-form';
+import { Loader2, LocateFixed, Map } from 'lucide-react';
+import MapPicker from './map-picker';
 import { Card, CardContent } from '@/components/ui/card';
 
 type RecommendationResult = AutoCropRecommenderOutput;
-type View = 'options' | 'loading' | 'results' | 'manual_form';
+type View = 'options' | 'loading' | 'results' | 'map_picker';
 
 export default function PredictionClient() {
   const [recommendationResult, setRecommendationResult] = useState<RecommendationResult | null>(null);
@@ -71,14 +70,14 @@ export default function PredictionClient() {
     }
   }, [toast]);
   
-  const handleManualPrediction = async (inputs: PredictionFormInputs) => {
+  const handleManualPrediction = async (coords: { lat: number; lng: number }) => {
     setView('loading');
-    setLoadingMessage("Fetching weather & analyzing conditions for your location...");
+    setLoadingMessage("Fetching weather & analyzing conditions for your selected location...");
     
     try {
       const result = await getAutoRecommendation({
-        latitude: inputs.latitude,
-        longitude: inputs.longitude,
+        latitude: coords.lat,
+        longitude: coords.lng,
       });
 
       setRecommendationResult(result);
@@ -94,7 +93,7 @@ export default function PredictionClient() {
         title: "Prediction Failed",
         description: "Could not fetch data for the specified location. Please check the coordinates and try again.",
       });
-      setView('manual_form');
+      setView('map_picker');
     }
   }
 
@@ -123,8 +122,8 @@ export default function PredictionClient() {
     );
   }
   
-  if (view === 'manual_form') {
-    return <PredictionForm onPredict={handleManualPrediction} onBack={() => setView('options')} />
+  if (view === 'map_picker') {
+    return <MapPicker onPredict={handleManualPrediction} onBack={() => setView('options')} />
   }
 
   return (
@@ -141,10 +140,10 @@ export default function PredictionClient() {
         </div>
         <div className="flex flex-col items-center text-center space-y-4 p-4 rounded-lg border-2 border-dashed">
             <h2 className="text-2xl font-headline">Manual Location</h2>
-            <p className="text-muted-foreground">Enter coordinates for your farm to get recommendations for a specific location.</p>
-            <Button onClick={() => setView('manual_form')} variant="secondary" className="w-full">
-                <Edit className="mr-2" />
-                Enter Coordinates Manually
+            <p className="text-muted-foreground">Pinpoint your farm on a map to get recommendations for a specific location.</p>
+            <Button onClick={() => setView('map_picker')} variant="secondary" className="w-full">
+                <Map className="mr-2" />
+                Select on Map
             </Button>
         </div>
       </CardContent>
