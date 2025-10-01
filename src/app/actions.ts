@@ -4,10 +4,21 @@ import { agriBotCropQuery } from "@/ai/flows/agri-bot-crop-query";
 import { agriBotGeneralAdvice } from "@/ai/flows/agri-bot-general-advice";
 import { agriBotIntelligentSearch } from "@/ai/flows/agri-bot-intelligent-search";
 import { agriBotItemDetails } from "@/ai/flows/agri-bot-item-details";
+import { autoCropRecommender } from "@/ai/flows/auto-crop-recommender";
 import type { AgriBotIntelligentSearchOutput } from "@/ai/flows/agri-bot-intelligent-search-schemas";
 import type { AgriBotItemDetailsOutput } from "@/ai/flows/agri-bot-intelligent-search-schemas";
+import type { AutoCropRecommenderOutput } from "@/ai/flows/auto-crop-recommender";
 import { crops } from "@/lib/crop-data";
 import { pesticides } from "@/lib/pesticide-data";
+
+export async function getAutoRecommendation(coords: { latitude: number; longitude: number; }): Promise<AutoCropRecommenderOutput> {
+  const result = await autoCropRecommender({
+    latitude: coords.latitude,
+    longitude: coords.longitude,
+  });
+  return result;
+}
+
 
 export async function askAgriBot(query: string): Promise<string> {
   const adviceKeywords = ["advice", "soil", "weather", "rainfall", "temperature", "recommend"];

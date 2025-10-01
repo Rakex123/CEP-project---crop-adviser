@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from 'react';
-import PredictionForm from './prediction-form';
+import { useState, useEffect, useCallback } from 'react';
 import RecommendationDisplay from './recommendation-display';
-import type { Crop } from '@/lib/crop-data';
-import { crops } from '@/lib/crop-data';
-import { savePrediction } from '@/app/actions';
+import { savePrediction, getAutoRecommendation } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
+import type { AutoCropRecommenderOutput } from '@/ai/flows/auto-crop-recommender';
+import { Loader2, LocateFixed } from 'lucide-react';
 
 export type PredictionInputs = {
   temperature: number;
@@ -16,76 +15,80 @@ export type PredictionInputs = {
   soilType: 'Loamy' | 'Clayey' | 'Sandy' | 'Black Cotton' | 'Alluvial';
 };
 
-type Recommendation = {
-  crop: Crop;
-  reason: string;
-  inputs: PredictionInputs;
-};
+// The Recommendation type should match the output of our AI flow
+type Recommendation = AutoCropRecommenderOutput;
 
 export default function PredictionClient() {
   const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
+  const [loading, setLoading] = useState(true); // Start loading on mount
+  const [loadingMessage, setLoadingMessage] = useState("Getting your location...");
+  const [permissionDenied, setPermissionDenied] = useState(false);
   const { toast } = useToast();
 
-  const handlePredict = (inputs: PredictionInputs) => {
-    // Simple rule-based logic
-    let bestCrop: Crop | null = null;
-    let maxScore = -1;
-    let reason = "No suitable crop found for the given conditions.";
+  const fetchAndPredict = useCallback(async () => {
+    try {
+      setLoading(true);
+      setPermissionDenied(false);
 
-    for (const crop of crops) {
-      let score = 0;
-      if (inputs.temperature >= crop.temperature.min && inputs.temperature <= crop.temperature.max) {
-        score++;
-      }
-      if (inputs.humidity >= crop.humidity.min && inputs.humidity <= crop.humidity.max) {
-        score++;
-      }
-      if (inputs.rainfall >= crop.rainfall.min && inputs.rainfall <= crop.rainfall.max) {
-        score++;
-      }
-      if (crop.soil.includes(inputs.soilType)) {
-        score += 2; // Soil is a strong factor
-      }
-
-      if (score > maxScore) {
-        maxScore = score;
-        bestCrop = crop;
-      }
-    }
-    
-    if (bestCrop) {
-        if (maxScore > 3) {
-            reason = `${bestCrop.name} is highly recommended. The temperature, rainfall, humidity, and soil type are all optimal for its growth.`;
-        } else if (maxScore > 1) {
-            reason = `${bestCrop.name} is a possible match. While not all conditions are perfect, it can tolerate the given environment.`;
-        } else {
-             reason = `While conditions are not ideal, ${bestCrop.name} is the most tolerant option among the available crops.`;
-        }
-    }
-
-    if (bestCrop) {
-      const newRecommendation = { crop: bestCrop, reason, inputs };
-      setRecommendation(newRecommendation);
-      // Save prediction (placeholder)
-      savePrediction({ crop: bestCrop.name, inputs, reason }).catch(err => {
-        toast({
-          variant: "destructive",
-          title: "Save Failed",
-          description: "This is a prototype. Could not save prediction.",
-        })
+      // 1️⃣ Get user location
+      setLoadingMessage("Getting your location...");
+      const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject);
       });
-    } else {
-       toast({
-          variant: "destructive",
-          title: "No Recommendation",
-          description: "Could not find a suitable crop for the provided conditions.",
-        })
+      const { latitude, longitude } = position.coords;
+
+      // 2️⃣ Call AI backend server action
+      setLoadingMessage("Fetching real-time weather & analyzing conditions...");
+      const result = await getAutoRecommendation({ latitude, longitude });
+      
+      setRecommendation(result);
+
+      // 3️⃣ Save prediction to Firestore
+      await savePrediction({
+        crop: result.crop.name,
+        inputs: result.inputs,
+        reason: result.reason,
+      });
+
+    } catch (err: any) {
+      console.error(err);
+      let description = "Could not fetch data or predict crop. Please try again.";
+      if (err.name === 'GeolocationPositionError' && err.code === 1) {
+          description = "Location access was denied. Please enable location permissions in your browser settings to use this feature.";
+          setPermissionDenied(true);
+      } else if (err.message.includes("API key")) {
+          description = "The weather service is not configured. Please contact the administrator.";
+      }
+      
+      toast({
+        variant: "destructive",
+        title: "Prediction Failed",
+        description: description,
+      });
+    } finally {
+      setLoading(false);
     }
-  };
+  }, [toast]);
 
   const handleReset = () => {
     setRecommendation(null);
+    fetchAndPredict();
   };
+
+  // Run automatically on page load
+  useEffect(() => {
+    fetchAndPredict();
+  }, [fetchAndPredict]);
+  
+
+  if (loading) {
+    return (
+      <div className="text-center py-20 flex flex-col items-center justify-center space-y-4">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        <p className="text-lg font-semibold text-muted-foreground">{loadingMessage}</p>
+      </div>
+    );
+  }
 
   if (recommendation) {
     return (
@@ -98,5 +101,19 @@ export default function PredictionClient() {
     );
   }
 
-  return <PredictionForm onPredict={handlePredict} />;
+  return (
+     <div className="text-center py-20 flex flex-col items-center justify-center">
+        {permissionDenied ? (
+            <>
+                <p className="text-lg font-semibold mb-4">Location access is required for automatic predictions.</p>
+                <Button onClick={fetchAndPredict}>
+                    <LocateFixed className="mr-2 h-4 w-4" />
+                    Retry Getting Location
+                </Button>
+            </>
+        ) : (
+            <p className="text-lg font-semibold text-muted-foreground">Initializing prediction...</p>
+        )}
+    </div>
+  );
 }

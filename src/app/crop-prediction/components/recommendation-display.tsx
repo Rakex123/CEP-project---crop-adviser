@@ -2,24 +2,18 @@
 
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
-import type { Crop } from '@/lib/crop-data';
-import type { PredictionInputs } from './prediction-client';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, CartesianGrid } from 'recharts';
-import { Lightbulb, Droplets, Thermometer, Wind } from 'lucide-react';
+import { Lightbulb, Droplets, Thermometer, Wind, CheckCircle2 } from 'lucide-react';
+import type { AutoCropRecommenderOutput } from '@/ai/flows/auto-crop-recommender';
+import { Progress } from '@/components/ui/progress';
 
 type RecommendationDisplayProps = {
-  recommendation: {
-    crop: Crop;
-    reason: string;
-    inputs: PredictionInputs;
-  };
+  recommendation: AutoCropRecommenderOutput;
 };
 
 export default function RecommendationDisplay({ recommendation }: RecommendationDisplayProps) {
-  const { crop, reason, inputs } = recommendation;
-  const placeholder: ImagePlaceholder | undefined = PlaceHolderImages.find(p => p.id === crop.image);
-
+  const { crop, reason, inputs, confidence } = recommendation;
+  
   const chartData = [
     {
       name: 'Temperature (°C)',
@@ -44,33 +38,43 @@ export default function RecommendationDisplay({ recommendation }: Recommendation
   return (
     <Card className="w-full max-w-4xl mx-auto animate-fadeIn">
       <CardHeader className="text-center">
-        <p className="text-lg text-muted-foreground">Our Recommendation</p>
+        <p className="text-lg text-muted-foreground">Our AI Recommendation</p>
         <CardTitle className="font-headline text-4xl text-primary">{crop.name}</CardTitle>
       </CardHeader>
       <CardContent className="grid md:grid-cols-2 gap-8 items-center">
         <div className="space-y-6">
-          {placeholder && (
-            <div className="relative w-full h-64 rounded-lg overflow-hidden">
-              <Image
-                src={placeholder.imageUrl}
+          <div className="relative w-full h-64 rounded-lg overflow-hidden">
+            <Image
+                src={`https://picsum.photos/seed/${crop.image}/600/400`}
                 alt={crop.name}
                 fill
                 className="object-cover"
-                data-ai-hint={placeholder.imageHint}
+                data-ai-hint={crop.name}
               />
+          </div>
+          <div className="space-y-4">
+            <div className="flex items-start gap-3 bg-accent/50 p-4 rounded-lg">
+                <Lightbulb className="w-6 h-6 text-primary mt-1 shrink-0" />
+                <div>
+                <h3 className="font-bold">Reasoning</h3>
+                <p className="text-muted-foreground">{reason}</p>
+                </div>
             </div>
-          )}
-          <div className="flex items-start gap-3 bg-accent/50 p-4 rounded-lg">
-            <Lightbulb className="w-6 h-6 text-primary mt-1 shrink-0" />
-            <div>
-              <h3 className="font-bold">Reasoning</h3>
-              <p className="text-muted-foreground">{reason}</p>
+             <div className="flex items-start gap-3 bg-accent/50 p-4 rounded-lg">
+                <CheckCircle2 className="w-6 h-6 text-primary mt-1 shrink-0" />
+                <div>
+                    <div className="flex justify-between items-center mb-1">
+                        <h3 className="font-bold">Confidence Score</h3>
+                        <span className="font-bold text-primary">{Math.round(confidence)}%</span>
+                    </div>
+                    <Progress value={confidence} className="h-2" />
+                </div>
             </div>
           </div>
         </div>
         <div className="space-y-6">
            <h3 className="font-bold text-center">Conditions Comparison</h3>
-            <div className="h-80 w-full">
+            <div className="h-96 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" />
