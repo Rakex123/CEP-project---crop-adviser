@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
-  const protectedRoutes = ['/dashboard', '/crop-prediction'];
+  const protectedRoutes = ['/dashboard'];
   const { pathname } = request.nextUrl;
 
   // Check if the current path is one of the protected routes
@@ -23,5 +23,5 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Matcher to apply middleware to specific paths
-  matcher: ['/dashboard/:path*', '/crop-prediction/:path*'],
+  matcher: ['/dashboard/:path*'],
 };
