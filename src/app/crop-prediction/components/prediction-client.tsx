@@ -48,7 +48,7 @@ export default function PredictionClient() {
       if (err.name === 'GeolocationPositionError' && err.code === 1) {
           description = "Location access was denied. Please enable location permissions in your browser settings to use this feature.";
           setPermissionDenied(true);
-      } else if (err.message.includes("API key")) {
+      } else if (err.message.includes("OpenWeatherMap API key is not configured")) {
           description = "The weather service is not configured. Using mock data as a fallback.";
            // Continue with mock data
           const result = await getAutoRecommendation({ latitude: 20.5937, longitude: 78.9629 }); // Default to India
@@ -88,10 +88,24 @@ export default function PredictionClient() {
       }
     } catch (err: any) {
        console.error(err);
+        let description = "Could not fetch data for the specified location. Please check the coordinates and try again.";
+        if (err.message.includes("OpenWeatherMap API key is not configured")) {
+            description = "The weather service is not configured. Using mock data as a fallback.";
+            // Continue with mock data
+            const result = await getAutoRecommendation({ latitude: coords.lat, longitude: coords.lng });
+            setRecommendationResult(result);
+            setView('results');
+            toast({
+                title: "Using Fallback Data",
+                description,
+            });
+            return;
+        }
+
        toast({
         variant: "destructive",
         title: "Prediction Failed",
-        description: "Could not fetch data for the specified location. Please check the coordinates and try again.",
+        description: description,
       });
       setView('map_picker');
     }
