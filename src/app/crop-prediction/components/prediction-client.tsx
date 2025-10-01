@@ -26,6 +26,7 @@ export default function PredictionClient() {
   const { toast } = useToast();
 
   const fetchAndPredict = useCallback(async () => {
+    setRecommendation(null);
     try {
       setLoading(true);
       setPermissionDenied(false);
@@ -43,11 +44,12 @@ export default function PredictionClient() {
       
       setRecommendation(result);
 
-      // 3️⃣ Save prediction to Firestore
+      // 3️⃣ Save prediction
       await savePrediction({
         crop: result.crop.name,
         inputs: result.inputs,
         reason: result.reason,
+        confidence: result.confidence,
       });
 
     } catch (err: any) {
@@ -70,8 +72,7 @@ export default function PredictionClient() {
     }
   }, [toast]);
 
-  const handleReset = () => {
-    setRecommendation(null);
+  const handleRetry = () => {
     fetchAndPredict();
   };
 
@@ -94,7 +95,7 @@ export default function PredictionClient() {
     return (
       <div className="flex flex-col items-center">
         <RecommendationDisplay recommendation={recommendation} />
-        <Button onClick={handleReset} className="mt-8">
+        <Button onClick={handleRetry} className="mt-8">
           Make Another Prediction
         </Button>
       </div>
@@ -106,13 +107,18 @@ export default function PredictionClient() {
         {permissionDenied ? (
             <>
                 <p className="text-lg font-semibold mb-4">Location access is required for automatic predictions.</p>
-                <Button onClick={fetchAndPredict}>
+                <Button onClick={handleRetry}>
                     <LocateFixed className="mr-2 h-4 w-4" />
                     Retry Getting Location
                 </Button>
             </>
         ) : (
-            <p className="text-lg font-semibold text-muted-foreground">Initializing prediction...</p>
+             <div className="flex flex-col items-center justify-center space-y-4">
+                <p className="text-lg font-semibold text-muted-foreground">Prediction failed. Would you like to try again?</p>
+                <Button onClick={handleRetry}>
+                    Retry Prediction
+                </Button>
+            </div>
         )}
     </div>
   );

@@ -60,7 +60,7 @@ export async function runIntelligentSearch(query: string): Promise<AgriBotIntell
 }
 
 
-export async function savePrediction(predictionData: { crop: string; inputs: any, reason: string }) {
+export async function savePrediction(predictionData: { crop: string; inputs: any, reason: string, confidence: number }) {
   // This is a placeholder. In a real app, you would save to a database.
   console.log("Saving prediction (prototype):", predictionData);
   // In a real implementation you might have:

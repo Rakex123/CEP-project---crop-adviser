@@ -41,9 +41,9 @@ export default function RecommendationDisplay({ recommendation }: Recommendation
         <p className="text-lg text-muted-foreground">Our AI Recommendation</p>
         <CardTitle className="font-headline text-4xl text-primary">{crop.name}</CardTitle>
       </CardHeader>
-      <CardContent className="grid md:grid-cols-2 gap-8 items-center">
+      <CardContent className="grid md:grid-cols-2 gap-8 items-start">
         <div className="space-y-6">
-          <div className="relative w-full h-64 rounded-lg overflow-hidden">
+          <div className="relative w-full h-64 rounded-lg overflow-hidden shadow-lg">
             <Image
                 src={`https://picsum.photos/seed/${crop.image}/600/400`}
                 alt={crop.name}
@@ -73,14 +73,20 @@ export default function RecommendationDisplay({ recommendation }: Recommendation
           </div>
         </div>
         <div className="space-y-6">
-           <h3 className="font-bold text-center">Conditions Comparison</h3>
+           <h3 className="font-bold text-center text-lg">Conditions Comparison</h3>
             <div className="h-96 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
+              <BarChart data={chartData} layout="vertical" margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis type="number" />
                 <YAxis dataKey="name" type="category" width={80} tick={{ fontSize: 12 }} />
-                <Tooltip />
+                <Tooltip
+                    contentStyle={{
+                        background: 'hsl(var(--card))',
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: 'var(--radius)',
+                    }}
+                 />
                 <Legend />
                 <Bar dataKey="OptimalMin" stackId="a" fill="hsl(var(--muted))" name="Optimal Min" />
                 <Bar dataKey="OptimalMax" stackId="a" fill="hsl(var(--secondary))" name="Optimal Max"/>
