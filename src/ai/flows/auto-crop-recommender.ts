@@ -42,14 +42,18 @@ const autoCropRecommenderFlow = ai.defineFlow(
           `https://api.openweathermap.org/data/2.5/weather?lat=${input.latitude}&lon=${input.longitude}&appid=${apiKey}&units=metric`
         );
         if (!weatherRes.ok) {
-            throw new Error(`Failed to fetch weather data: ${weatherRes.statusText}`);
+            // Fallback to mock data if API call fails
+            console.warn(`Failed to fetch weather data: ${weatherRes.statusText}. Using mock data.`);
+            temperature = 28;
+            humidity = 75;
+            rainfall = 1200;
+        } else {
+            const weatherData = await weatherRes.json();
+            temperature = weatherData.main.temp;
+            humidity = weatherData.main.humidity;
+            // OpenWeatherMap free tier doesn't provide reliable rainfall aggregates. We'll use a fallback and let the AI know.
+            rainfall = (weatherData.rain?.['1h'] || 0) * 24 * 365; // rough annual estimate, default to 0 if not present
         }
-        const weatherData = await weatherRes.json();
-        
-        temperature = weatherData.main.temp;
-        humidity = weatherData.main.humidity;
-        // OpenWeatherMap free tier doesn't provide reliable rainfall aggregates. We'll use a fallback and let the AI know.
-        rainfall = (weatherData.rain?.['1h'] || 0) * 24 * 365; // rough annual estimate, default to 0 if not present
     }
     
     // For this prototype, we'll use a default soil type.
@@ -66,7 +70,22 @@ const autoCropRecommenderFlow = ai.defineFlow(
     // 2. Call the AI prompt with the fetched data
     const { output } = await recommendPrompt(aIInputs);
     
-    return output!;
+    if (!output) {
+      throw new Error("AI failed to generate a recommendation.");
+    }
+    
+    // Ensure the output includes the inputs used for the recommendation
+    const finalOutput: AutoCropRecommenderOutput = {
+      ...output,
+      inputs: {
+        temperature,
+        humidity,
+        rainfall,
+        soilType,
+      },
+    };
+    
+    return finalOutput;
   }
 );
 
