@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -50,8 +51,8 @@ const howItWorks = [
 
 
 export default async function Home({ searchParams }: HomePageProps) {
-  const aboutImage = PlaceHolderImages.find(p => p.id === 'jute-stalks');
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
+  const aboutImage = PlaceHolderImages.find(p => p.id === 'jute-stalks');
   
   const howItWorksImages = findImages(howItWorks.map(s => s.imageId));
   
